@@ -928,7 +928,9 @@ public protocol SolanaService : Swift.Sendable {
   func getBalance(address: Swift.String, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
   func getTokenBalance(address: Swift.String, mint: Swift.String, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
   func getLatestBlockhash(network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
-  func getTransactionStatus(signature: Swift.String, network: DynamicSdkCore.SolanaNetwork) async throws -> DynamicSdkCore.SolanaReceipt?
+  func getTransactionStatus(signature: Swift.String, network: DynamicSdkCore.SolanaNetwork, searchTransactionHistory: Swift.Bool) async throws -> DynamicSdkCore.SolanaReceipt?
+  func getBlockHeight(network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.Int64
+  func isBlockhashValid(blockhash: Swift.String, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.Bool
   func buildUnsignedTransaction(request: DynamicSdkCore.SolanaTxRequest, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
   func buildUnsignedTokenTransfer(transfer: DynamicSdkCore.SolanaSplTransfer, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
   func attachSignature(unsignedMessage: Swift.String, publicKey: Swift.String, signature: Swift.String) async throws -> Swift.String
@@ -970,7 +972,7 @@ public protocol SolanaTransactionSponsor : Swift.Sendable {
   @_Concurrency.MainActor func recoverEvm7702Authorization(contractAddress: Swift.String, chainId: Swift.Int64, nonce: Swift.Int64, signature: Swift.String) async throws -> DynamicSdkCore.Evm7702RecoveredAuthorization?
 }
 @_Concurrency.MainActor public protocol ExportPrivateKeyCapability : Swift.Sendable {
-  @_Concurrency.MainActor func exportPrivateKey(chain: Swift.String, accountAddress: Swift.String) async throws
+  @_Concurrency.MainActor func exportPrivateKey(chain: Swift.String, accountAddress: Swift.String, onStateChange: ((DynamicSdkCore.ExportPrivateKeyState) -> Swift.Void)?) async throws
 }
 @_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class WalletsClient {
   @_Concurrency.MainActor final public func getWalletSigner(chain: Swift.String, address: Swift.String) throws -> any DynamicSdkCore.WalletSigner
@@ -1039,6 +1041,26 @@ public enum BtcFeePriority : Swift.String, Swift.Codable, Swift.Sendable {
   case low
   case medium
   case high
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum ExportPrivateKeyState : Swift.String, Swift.Codable, Swift.Sendable {
+  case opened
+  case revealed
+  case closed
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum ExportPrivateKeyColorScheme : Swift.String, Swift.Codable, Swift.Sendable {
+  case system
+  case light
+  case dark
   public init?(rawValue: Swift.String)
   public typealias RawValue = Swift.String
   public var rawValue: Swift.String {
@@ -1188,7 +1210,8 @@ public struct SolanaReceipt : Swift.Codable, Swift.Sendable {
   public let slot: Swift.String
   public let status: Swift.Bool
   public let err: Swift.String?
-  public init(signature: Swift.String, slot: Swift.String, status: Swift.Bool, err: Swift.String? = nil)
+  public let confirmationStatus: Swift.String?
+  public init(signature: Swift.String, slot: Swift.String, status: Swift.Bool, err: Swift.String? = nil, confirmationStatus: Swift.String? = nil)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
@@ -1394,6 +1417,46 @@ public struct NetworkData : Swift.Codable, Swift.Sendable {
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
+public struct ExportPrivateKeyPalette : Swift.Codable, Swift.Sendable {
+  public let scrim: Swift.String?
+  public let background: Swift.String?
+  public let text: Swift.String?
+  public let warning: Swift.String?
+  public let accent: Swift.String?
+  public let accentText: Swift.String?
+  public init(scrim: Swift.String? = nil, background: Swift.String? = nil, text: Swift.String? = nil, warning: Swift.String? = nil, accent: Swift.String? = nil, accentText: Swift.String? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ExportPrivateKeyTheme : Swift.Codable, Swift.Sendable {
+  public let colorScheme: DynamicSdkCore.ExportPrivateKeyColorScheme?
+  public let light: DynamicSdkCore.ExportPrivateKeyPalette?
+  public let dark: DynamicSdkCore.ExportPrivateKeyPalette?
+  public let fontFamily: Swift.String?
+  public let padding: Swift.Double?
+  public let cardWidth: Swift.Double?
+  public let cardHeight: Swift.Double?
+  public let cornerRadius: Swift.Double?
+  public init(colorScheme: DynamicSdkCore.ExportPrivateKeyColorScheme? = nil, light: DynamicSdkCore.ExportPrivateKeyPalette? = nil, dark: DynamicSdkCore.ExportPrivateKeyPalette? = nil, fontFamily: Swift.String? = nil, padding: Swift.Double? = nil, cardWidth: Swift.Double? = nil, cardHeight: Swift.Double? = nil, cornerRadius: Swift.Double? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ExportPrivateKeyTexts : Swift.Codable, Swift.Sendable {
+  public let title: Swift.String?
+  public let warning: Swift.String?
+  public let doneButton: Swift.String?
+  public init(title: Swift.String? = nil, warning: Swift.String? = nil, doneButton: Swift.String? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ExportPrivateKeyOptions : Swift.Codable, Swift.Sendable {
+  public let theme: DynamicSdkCore.ExportPrivateKeyTheme?
+  public let texts: DynamicSdkCore.ExportPrivateKeyTexts?
+  public init(theme: DynamicSdkCore.ExportPrivateKeyTheme? = nil, texts: DynamicSdkCore.ExportPrivateKeyTexts? = nil)
+  public func optionsJson() -> Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
 @_Concurrency.MainActor public struct Wallet {
   @_Concurrency.MainActor public let id: Swift.String
   @_Concurrency.MainActor public let chain: Swift.String
@@ -1404,7 +1467,7 @@ public struct NetworkData : Swift.Codable, Swift.Sendable {
   @_Concurrency.MainActor public let signer: (any DynamicSdkCore.WalletSigner)?
   @_Concurrency.MainActor public init(id: Swift.String, chain: Swift.String, address: Swift.String, client: DynamicSdkCore.DynamicClient? = nil, isEmbedded: Swift.Bool, walletProviderKey: Swift.String, signer: (any DynamicSdkCore.WalletSigner)? = nil)
   @_Concurrency.MainActor public func signMessage(message: Swift.String) async throws -> Swift.String
-  @_Concurrency.MainActor public func exportPrivateKey() async throws
+  @_Concurrency.MainActor public func exportPrivateKey(onStateChange: ((DynamicSdkCore.ExportPrivateKeyState) -> Swift.Void)? = nil) async throws
 }
 public enum DynamicCaptchaError : Swift.Error {
   case cancelled
@@ -1482,6 +1545,12 @@ extension DynamicSdkCore.EvmSponsoredTransactionStatus : Swift.RawRepresentable 
 extension DynamicSdkCore.BtcFeePriority : Swift.Equatable {}
 extension DynamicSdkCore.BtcFeePriority : Swift.Hashable {}
 extension DynamicSdkCore.BtcFeePriority : Swift.RawRepresentable {}
+extension DynamicSdkCore.ExportPrivateKeyState : Swift.Equatable {}
+extension DynamicSdkCore.ExportPrivateKeyState : Swift.Hashable {}
+extension DynamicSdkCore.ExportPrivateKeyState : Swift.RawRepresentable {}
+extension DynamicSdkCore.ExportPrivateKeyColorScheme : Swift.Equatable {}
+extension DynamicSdkCore.ExportPrivateKeyColorScheme : Swift.Hashable {}
+extension DynamicSdkCore.ExportPrivateKeyColorScheme : Swift.RawRepresentable {}
 extension DynamicSdkCore.Wallet : Swift.Sendable {}
 extension DynamicSdkCore.DynamicCaptchaWidget : Swift.Sendable {}
 extension DynamicSdkCore.DynamicOAuthBrowser : Swift.Sendable {}
