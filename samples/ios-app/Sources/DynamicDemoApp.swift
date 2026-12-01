@@ -210,7 +210,9 @@ final class Store: ObservableObject {
         nativeLink: "dynamicdemo://"
     )
     .useWaas()
-    .useExportPrivateKey()
+    .useExportPrivateKey(options: ExportPrivateKeyOptions(
+      texts: ExportPrivateKeyTexts(warning: "Never share this key")
+    ))
     // External wallets (MetaMask, ...) over native WalletConnect. No
     // projectId, app name or return links here: the SDK reads the projectId
     // from the environment's settings and the rest from the client above,
@@ -822,7 +824,7 @@ final class Store: ObservableObject {
 
     func unlockWallet(wallet: Wallet, password: String) async -> Bool {
         do {
-            _ = try await waas.unlockWallet(chain: wallet.chain, accountAddress: wallet.address, password: password)
+            try await waas.unlockWallet(chain: wallet.chain, accountAddress: wallet.address, password: password)
             return true
         } catch {
             toast = message(error)
@@ -1056,7 +1058,9 @@ final class Store: ObservableObject {
     func exportPrivateKey(wallet: Wallet) async -> Bool {
         guard await ensureStepUp(scope: "wallet:export") else { return false }
         do {
-            try await wallet.exportPrivateKey()
+            // The call returns after the user taps Done. The screen style is set once in
+            // useExportPrivateKey(options:) where the client is built.
+            try await wallet.exportPrivateKey(onStateChange: { state in print("export screen: \(state.rawValue)") })
             return true
         } catch {
             toast = message(error)

@@ -13,19 +13,19 @@ import _StringProcessing
 import _SwiftConcurrencyShims
 extension DynamicSdkCore.DynamicClient {
   @discardableResult
-  @_Concurrency.MainActor final public func useExportPrivateKey() -> DynamicSdkCore.DynamicClient
+  @_Concurrency.MainActor final public func useExportPrivateKey(options: DynamicSdkCore.ExportPrivateKeyOptions? = nil) -> DynamicSdkCore.DynamicClient
 }
 extension DynamicSdkCore.DynamicClient {
   @discardableResult
   @_Concurrency.MainActor final public func useExportPrivateKey(_ exportPrivateKeyEngine: any DynamicSdkExportPrivateKey.ExportPrivateKeyEngine) -> DynamicSdkCore.DynamicClient
 }
 @_Concurrency.MainActor public protocol ExportPrivateKeyClient {
-  @_Concurrency.MainActor func exportPrivateKey(chain: Swift.String, accountAddress: Swift.String) async throws
+  @_Concurrency.MainActor func exportPrivateKey(chain: Swift.String, accountAddress: Swift.String, onStateChange: ((DynamicSdkCore.ExportPrivateKeyState) -> Swift.Void)?) async throws
 }
 @_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class ExportPrivateKeyClientImpl : DynamicSdkExportPrivateKey.ExportPrivateKeyClient, DynamicSdkCore.DynamicExtension, DynamicSdkCore.ExportPrivateKeyCapability {
   @_Concurrency.MainActor final public let name: Swift.String
   @_Concurrency.MainActor final public func install(client: DynamicSdkCore.DynamicClient)
-  @_Concurrency.MainActor final public func exportPrivateKey(chain: Swift.String, accountAddress: Swift.String) async throws
+  @_Concurrency.MainActor final public func exportPrivateKey(chain: Swift.String, accountAddress: Swift.String, onStateChange: ((DynamicSdkCore.ExportPrivateKeyState) -> Swift.Void)? = nil) async throws
   @objc deinit
 }
 @_Concurrency.MainActor final public class ExportPrivateKeyExtension : DynamicSdkCore.DynamicExtension {
@@ -51,7 +51,7 @@ public struct WaasExportPrivateKeyPayload : Swift.Codable, Swift.Sendable {
   public init(from decoder: any Swift.Decoder) throws
 }
 @_Concurrency.MainActor public protocol ExportPrivateKeyEngine : Swift.Sendable {
-  @_Concurrency.MainActor func exportPrivateKey(environmentId: Swift.String, chainName: Swift.String, accountAddress: Swift.String, authToken: Swift.String, apiBaseUrl: Swift.String, signedSessionId: Swift.String, elevatedAccessToken: Swift.String?, hostOrigin: Swift.String?) async throws
+  @_Concurrency.MainActor func exportPrivateKey(environmentId: Swift.String, chainName: Swift.String, accountAddress: Swift.String, authToken: Swift.String, apiBaseUrl: Swift.String, signedSessionId: Swift.String, elevatedAccessToken: Swift.String?, hostOrigin: Swift.String?, onStateChange: ((DynamicSdkCore.ExportPrivateKeyState) -> Swift.Void)?) async throws
 }
 public enum DynamicWaasError : Swift.Error, Foundation.LocalizedError, Swift.CustomStringConvertible {
   case notInitialized
@@ -87,7 +87,7 @@ public enum DynamicWaasLockPolicy : Swift.Equatable, Swift.Sendable {
   }
 }
 @_Concurrency.MainActor final public class DynamicWaasEngine {
-  @_Concurrency.MainActor public init(storage: DynamicSdkCore.DynamicSecureStorage, lockPolicy: DynamicSdkExportPrivateKey.DynamicWaasLockPolicy = .none, signedSessionIdProvider: (() async -> Swift.String?)? = nil, onUnauthorized: ((Swift.String) -> Swift.Void)? = nil)
+  @_Concurrency.MainActor public init(storage: DynamicSdkCore.DynamicSecureStorage, lockPolicy: DynamicSdkExportPrivateKey.DynamicWaasLockPolicy = .none, signedSessionIdProvider: (() async -> Swift.String?)? = nil, onUnauthorized: ((Swift.String) -> Swift.Void)? = nil, logSink: ((Swift.String, Swift.String) -> Swift.Void)? = nil)
   @_Concurrency.MainActor final public func initialize(environmentId: Swift.String, chainName: Swift.String, authToken: Swift.String, apiBaseUrl: Swift.String, hostOrigin: Swift.String?) async throws
   @_Concurrency.MainActor final public func createWallet(payloadJson: Swift.String) async throws -> Swift.String
   @_Concurrency.MainActor final public func importPrivateKey(payloadJson: Swift.String) async throws -> Swift.String
@@ -99,7 +99,7 @@ public enum DynamicWaasLockPolicy : Swift.Equatable, Swift.Sendable {
   @_Concurrency.MainActor final public func signTypedData(payloadJson: Swift.String) async throws -> Swift.String
   @_Concurrency.MainActor final public func signTransaction(payloadJson: Swift.String) async throws -> Swift.String
   @_Concurrency.MainActor final public func getWalletRecoveryState(payloadJson: Swift.String) async throws -> Swift.String
-  @_Concurrency.MainActor final public func unlockWallet(payloadJson: Swift.String) async throws -> Swift.String
+  @_Concurrency.MainActor final public func unlockWallet(payloadJson: Swift.String) async throws
   @_Concurrency.MainActor final public func backupKeySharesToGoogleDrive(payloadJson: Swift.String) async throws
   @_Concurrency.MainActor final public func setPassword(payloadJson: Swift.String) async throws
   @_Concurrency.MainActor final public func updatePassword(payloadJson: Swift.String) async throws
@@ -108,7 +108,7 @@ public enum DynamicWaasLockPolicy : Swift.Equatable, Swift.Sendable {
   @_Concurrency.MainActor final public func revokeDelegation(payloadJson: Swift.String) async throws
   @_Concurrency.MainActor final public func refreshWalletAccountShares(payloadJson: Swift.String) async throws
   @_Concurrency.MainActor final public func createOfflineRecoveryShares(payloadJson: Swift.String) async throws
-  @_Concurrency.MainActor final public func exportPrivateKey(environmentId: Swift.String, apiBaseUrl: Swift.String, hostOrigin: Swift.String?, payloadJson: Swift.String) async throws
+  @_Concurrency.MainActor final public func exportPrivateKey(environmentId: Swift.String, apiBaseUrl: Swift.String, hostOrigin: Swift.String?, payloadJson: Swift.String, optionsJson: Swift.String?, onStateChange: ((Swift.String) -> Swift.Void)?) async throws
   @_Concurrency.MainActor final public func destroy()
   @objc deinit
 }

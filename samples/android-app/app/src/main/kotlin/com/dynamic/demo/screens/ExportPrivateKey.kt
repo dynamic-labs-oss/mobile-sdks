@@ -25,6 +25,7 @@ import com.dynamic.demo.AppTextStyles
 import com.dynamic.demo.StepUpHost
 import com.dynamic.demo.rememberStepUpGate
 import com.dynamic.sdk.DynamicException
+import com.dynamic.sdk.ExportPrivateKeyState
 import com.dynamic.sdk.Wallet
 import com.dynamic.sdk.exportPrivateKey
 import kotlinx.coroutines.launch
@@ -38,6 +39,7 @@ fun ExportPrivateKeyView(
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var done by remember { mutableStateOf(false) }
+    var exportState by remember { mutableStateOf<ExportPrivateKeyState?>(null) }
     val stepUp = rememberStepUpGate()
 
     Column(Modifier.fillMaxSize().padding(24.dp)) {
@@ -57,6 +59,7 @@ fun ExportPrivateKeyView(
             onClick = {
                 busy = true
                 done = false
+                exportState = null
                 scope.launch {
                     try {
                         // Elevated-access gate, distinct scope from Sign/Send's
@@ -64,7 +67,12 @@ fun ExportPrivateKeyView(
                         if (!stepUp.ensure("wallet:export")) return@launch
                         // Wallet-scoped call — the object already in hand, no
                         // re-lookup — same shape as wallet.signMessage(...).
-                        wallet.exportPrivateKey()
+                        // The call returns only after the user taps Done. The card
+                        // style comes from useExportPrivateKey(options) in Sdk.kt.
+                        // The SDK calls onStateChange off the main thread; the scope posts the update to main.
+                        wallet.exportPrivateKey(
+                            onStateChange = { state -> scope.launch { exportState = state } },
+                        )
                         done = true
                     } catch (e: DynamicException) {
                         snackbar.showSnackbar(e.message ?: "Export failed")
@@ -78,6 +86,10 @@ fun ExportPrivateKeyView(
             enabled = !busy,
             modifier = Modifier.fillMaxWidth(),
         ) { Text(if (busy) "Revealing…" else "Reveal Private Key", style = AppTextStyles.ButtonLabel) }
+        exportState?.let { state ->
+            Spacer(Modifier.height(8.dp))
+            Text("Export state: ${state.name.lowercase()}", style = MaterialTheme.typography.bodySmall)
+        }
         if (done) {
             Spacer(Modifier.height(16.dp))
             Text("Done — the key was shown once and is not stored here.", style = MaterialTheme.typography.bodyMedium)

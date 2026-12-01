@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.0.0-beta.4
+
+### Features
+
+- **solana:** add block height and blockhash validity reads ([#328](https://github.com/dynamic-labs/mobile-sdks/pull/328))
+- **solana:** sign and send a pre-built serialized transaction ([#329](https://github.com/dynamic-labs/mobile-sdks/pull/329))
+- **sdk:** identify native clients by SDK name ([#375](https://github.com/dynamic-labs/mobile-sdks/pull/375))
+- **waas:** add export screen controls and engine logging ([#378](https://github.com/dynamic-labs/mobile-sdks/pull/378))
+
+### Fixes
+
+- **waas:** correct unlock results and validate host origins ([#377](https://github.com/dynamic-labs/mobile-sdks/pull/377))
+- **waas:** surface elevated access token requirements ([#379](https://github.com/dynamic-labs/mobile-sdks/pull/379))
+- **release:** prepare Flutter sources and verify Android resources ([#380](https://github.com/dynamic-labs/mobile-sdks/pull/380))
+
 ## 2.0.0-beta.3
 
 ### Features

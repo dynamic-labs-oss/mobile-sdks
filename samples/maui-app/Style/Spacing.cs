@@ -1,7 +1,7 @@
 namespace DynamicMauiDemo;
 
 /// <summary>Spacing token scale ported 1:1 from the Dynamic Flutter SDK
-/// example app (examples/flutter-app/lib/style/spacing.dart).</summary>
+/// example app (apps/examples/flutter-app/lib/style/spacing.dart).</summary>
 public static class Spacing
 {
     public const double Space4 = 4.0;

@@ -1,7 +1,7 @@
 namespace DynamicMauiDemo;
 
 /// <summary>Palette ported 1:1 from the Dynamic Flutter SDK example app
-/// (examples/flutter-app/lib/style/app_colors.dart, itself verified
+/// (apps/examples/flutter-app/lib/style/app_colors.dart, itself verified
 /// bit-for-bit against flutter-sdk/example) — same hex values, C# peer.</summary>
 public static class AppColors
 {

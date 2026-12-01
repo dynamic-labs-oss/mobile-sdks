@@ -94,7 +94,7 @@ struct WalletCard: View {
         .cornerRadius(10)
         .contentShape(Rectangle())
         // Tap the card itself to open Details — no separate "Details" button,
-        // matching examples/flutter-app's WalletCard.onPressed (the reference
+        // matching apps/examples/flutter-app's WalletCard.onPressed (the reference
         // this demo is styled after). Buttons above still consume their own
         // taps first.
         .onTapGesture {

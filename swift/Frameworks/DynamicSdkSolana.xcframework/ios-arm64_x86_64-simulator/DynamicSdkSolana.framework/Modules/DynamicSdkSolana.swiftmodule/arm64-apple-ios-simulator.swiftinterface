@@ -14,7 +14,9 @@ final public class NativeSolanaService : DynamicSdkCore.SolanaService {
   final public func getBalance(address: Swift.String, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
   final public func getTokenBalance(address: Swift.String, mint: Swift.String, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
   final public func getLatestBlockhash(network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
-  final public func getTransactionStatus(signature: Swift.String, network: DynamicSdkCore.SolanaNetwork) async throws -> DynamicSdkCore.SolanaReceipt?
+  final public func getTransactionStatus(signature: Swift.String, network: DynamicSdkCore.SolanaNetwork, searchTransactionHistory: Swift.Bool) async throws -> DynamicSdkCore.SolanaReceipt?
+  final public func getBlockHeight(network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.Int64
+  final public func isBlockhashValid(blockhash: Swift.String, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.Bool
   final public func buildUnsignedTransaction(request: DynamicSdkCore.SolanaTxRequest, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
   final public func buildUnsignedTokenTransfer(transfer: DynamicSdkCore.SolanaSplTransfer, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
   final public func attachSignature(unsignedMessage: Swift.String, publicKey: Swift.String, signature: Swift.String) async throws -> Swift.String
@@ -32,10 +34,13 @@ final public class NativeSolanaService : DynamicSdkCore.SolanaService {
   @_Concurrency.MainActor final public func availableNetworks() -> [DynamicSdkCore.SolanaNetwork]
   @_Concurrency.MainActor final public func getBalance(address: Swift.String, network: DynamicSdkCore.SolanaNetwork? = nil) async throws -> Swift.String
   @_Concurrency.MainActor final public func getTokenBalance(address: Swift.String, mint: Swift.String, network: DynamicSdkCore.SolanaNetwork? = nil) async throws -> Swift.String
-  @_Concurrency.MainActor final public func getTransactionStatus(signature: Swift.String, network: DynamicSdkCore.SolanaNetwork? = nil) async throws -> DynamicSdkCore.SolanaReceipt?
+  @_Concurrency.MainActor final public func getTransactionStatus(signature: Swift.String, network: DynamicSdkCore.SolanaNetwork? = nil, searchTransactionHistory: Swift.Bool = false) async throws -> DynamicSdkCore.SolanaReceipt?
+  @_Concurrency.MainActor final public func getBlockHeight(network: DynamicSdkCore.SolanaNetwork? = nil) async throws -> Swift.Int64
+  @_Concurrency.MainActor final public func isBlockhashValid(_ blockhash: Swift.String, network: DynamicSdkCore.SolanaNetwork? = nil) async throws -> Swift.Bool
   @_Concurrency.MainActor final public func sendTransaction(request: DynamicSdkCore.SolanaTxRequest, network: DynamicSdkCore.SolanaNetwork? = nil, sponsorshipMode: DynamicSdkCore.SolanaSponsorshipMode = .auto) async throws -> Swift.String
   @_Concurrency.MainActor final public func sendToken(transfer: DynamicSdkCore.SolanaSplTransfer, network: DynamicSdkCore.SolanaNetwork? = nil, sponsorshipMode: DynamicSdkCore.SolanaSponsorshipMode = .auto) async throws -> Swift.String
   @_Concurrency.MainActor final public func sendSponsoredTransaction(request: DynamicSdkCore.SolanaTxRequest, network: DynamicSdkCore.SolanaNetwork? = nil) async throws -> Swift.String
+  @_Concurrency.MainActor final public func signAndSendSerializedTransaction(_ serializedTransaction: Swift.String, from: Swift.String, network: DynamicSdkCore.SolanaNetwork? = nil, sponsorshipMode: DynamicSdkCore.SolanaSponsorshipMode = .auto) async throws -> Swift.String
   @_Concurrency.MainActor final public func signMessage(from: Swift.String, message: Swift.String) async throws -> Swift.String
   @objc deinit
 }

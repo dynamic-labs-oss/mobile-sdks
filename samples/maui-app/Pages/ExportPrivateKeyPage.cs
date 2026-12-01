@@ -4,10 +4,11 @@ namespace DynamicMauiDemo;
 
 /// <summary>Reveals a wallet's private key, gated by step-up. Mirrors
 /// SignMessagePage.cs's shape. Unlike signing, the reveal UI is NOT drawn by
-/// this page: ExportPrivateKey() attaches its own native, screenshot-protected
-/// overlay directly on top of the app for the duration of the call (see
-/// DynamicWaasEngine.exportPrivateKey's doc) and resolves once the user has
-/// viewed or dismissed it — this page never sees key material.</summary>
+/// this page: ExportPrivateKeyAsync() shows its own native, screenshot-protected
+/// card for the duration of the call (see DynamicWaasEngine.exportPrivateKey's
+/// doc). It resolves only after the user taps Done. This page never sees key
+/// material. The card's texts come from UseExportPrivateKey in App.cs, and
+/// onStateChange reports opened, revealed and closed.</summary>
 public class ExportPrivateKeyPage : ContentPage
 {
     private readonly DynamicClient _client;
@@ -43,6 +44,13 @@ public class ExportPrivateKeyPage : ContentPage
         };
     }
 
+    private static string StatusFor(ExportPrivateKeyState state) => state switch
+    {
+        ExportPrivateKeyState.Opened => "Export screen opened.",
+        ExportPrivateKeyState.Revealed => "Key on screen. Tap Done to close it.",
+        _ => "Export screen closed.",
+    };
+
     private async void OnExport(object? sender, EventArgs e)
     {
         // Elevated-access gate before the reveal, same shape as SignMessagePage's.
@@ -54,7 +62,8 @@ public class ExportPrivateKeyPage : ContentPage
         try
         {
             // Wallet-scoped call — the object already in hand, no re-lookup.
-            await _wallet.ExportPrivateKeyAsync();
+            // The native card can report states from a background thread, so the UI updates on the main thread.
+            await _wallet.ExportPrivateKeyAsync(state => MainThread.BeginInvokeOnMainThread(() => _status.Text = StatusFor(state)));
             _status.Text = "Done — the key was shown once and is not stored here.";
         }
         catch (DynamicException ex)

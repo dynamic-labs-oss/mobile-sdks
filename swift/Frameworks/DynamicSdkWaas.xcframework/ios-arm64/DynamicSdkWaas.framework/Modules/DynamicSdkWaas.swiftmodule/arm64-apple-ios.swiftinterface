@@ -34,7 +34,7 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor func signEvm7702Authorization(accountAddress: Swift.String, authorizationHash: Swift.String, chainId: Swift.Int64, accountNonce: Swift.Int64, contractAddress: Swift.String) async throws -> DynamicSdkCore.Evm7702Authorization
   @_Concurrency.MainActor func signTransaction(chain: Swift.String, accountAddress: Swift.String, transaction: Swift.String, chainId: Swift.String?, signingIndexes: [Swift.Int]?, allowedSighash: [Swift.Int]?) async throws -> Swift.String
   @_Concurrency.MainActor func getWalletRecoveryState(chain: Swift.String, accountAddress: Swift.String) async throws -> DynamicSdkWaas.WalletRecoveryState
-  @_Concurrency.MainActor func unlockWallet(chain: Swift.String, accountAddress: Swift.String, password: Swift.String) async throws -> DynamicSdkCore.WaasCreatedWallet
+  @_Concurrency.MainActor func unlockWallet(chain: Swift.String, accountAddress: Swift.String, password: Swift.String) async throws
   @_Concurrency.MainActor func lockWaasWallets() async throws
   @_Concurrency.MainActor func backupKeySharesToGoogleDrive(chain: Swift.String, accountAddress: Swift.String, googleDriveAccessToken: Swift.String, password: Swift.String?) async throws
   @_Concurrency.MainActor func setWaasWalletAccountPassword(chain: Swift.String, accountAddress: Swift.String, newPassword: Swift.String) async throws
@@ -69,7 +69,7 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor final public func signEvm7702Authorization(accountAddress: Swift.String, authorizationHash: Swift.String, chainId: Swift.Int64, accountNonce: Swift.Int64, contractAddress: Swift.String) async throws -> DynamicSdkCore.Evm7702Authorization
   @_Concurrency.MainActor final public func signTransaction(chain: Swift.String, accountAddress: Swift.String, transaction: Swift.String, chainId: Swift.String?, signingIndexes: [Swift.Int]? = nil, allowedSighash: [Swift.Int]? = nil) async throws -> Swift.String
   @_Concurrency.MainActor final public func getWalletRecoveryState(chain: Swift.String, accountAddress: Swift.String) async throws -> DynamicSdkWaas.WalletRecoveryState
-  @_Concurrency.MainActor final public func unlockWallet(chain: Swift.String, accountAddress: Swift.String, password: Swift.String) async throws -> DynamicSdkCore.WaasCreatedWallet
+  @_Concurrency.MainActor final public func unlockWallet(chain: Swift.String, accountAddress: Swift.String, password: Swift.String) async throws
   @_Concurrency.MainActor final public func lockWaasWallets() async throws
   @_Concurrency.MainActor final public func backupKeySharesToGoogleDrive(chain: Swift.String, accountAddress: Swift.String, googleDriveAccessToken: Swift.String, password: Swift.String?) async throws
   @_Concurrency.MainActor final public func setWaasWalletAccountPassword(chain: Swift.String, accountAddress: Swift.String, newPassword: Swift.String) async throws
@@ -746,6 +746,16 @@ public struct SigningProposalSignatureMismatchError : DynamicSdkCore.DynamicName
     get
   }
 }
+public struct ElevatedAccessTokenRequiredError : DynamicSdkCore.DynamicNamedError, Foundation.LocalizedError, Swift.Sendable {
+  public let reason: Swift.String
+  public init(reason: Swift.String)
+  public var isTransportError: Swift.Bool {
+    get
+  }
+  public var errorDescription: Swift.String? {
+    get
+  }
+}
 @_Concurrency.MainActor public protocol WaasEngine : Swift.Sendable {
   @_Concurrency.MainActor func initialize(environmentId: Swift.String, chainName: Swift.String, authToken: Swift.String, apiBaseUrl: Swift.String, hostOrigin: Swift.String?) async throws
   @_Concurrency.MainActor func createWallet(chainName: Swift.String, authToken: Swift.String, signedSessionId: Swift.String, thresholdSignatureScheme: Swift.String) async throws -> DynamicSdkCore.WaasCreatedWallet
@@ -761,7 +771,7 @@ public struct SigningProposalSignatureMismatchError : DynamicSdkCore.DynamicName
   @_Concurrency.MainActor func signTransaction(chainName: Swift.String, accountAddress: Swift.String, transaction: Swift.String, chainId: Swift.String?, signingIndexes: [Swift.Int]?, allowedSighash: [Swift.Int]?, authToken: Swift.String, signedSessionId: Swift.String, elevatedAccessToken: Swift.String?) async throws -> Swift.String
   @_Concurrency.MainActor func importPrivateKey(chainName: Swift.String, privateKey: Swift.String, thresholdSignatureScheme: Swift.String, authToken: Swift.String, signedSessionId: Swift.String, isRawScalarImport: Swift.Bool?) async throws -> DynamicSdkCore.WaasCreatedWallet
   @_Concurrency.MainActor func getWalletRecoveryState(chainName: Swift.String, accountAddress: Swift.String, authToken: Swift.String, signedSessionId: Swift.String) async throws -> DynamicSdkWaas.WalletRecoveryState
-  @_Concurrency.MainActor func unlockWallet(chainName: Swift.String, accountAddress: Swift.String, password: Swift.String, authToken: Swift.String, signedSessionId: Swift.String) async throws -> DynamicSdkCore.WaasCreatedWallet
+  @_Concurrency.MainActor func unlockWallet(chainName: Swift.String, accountAddress: Swift.String, password: Swift.String, authToken: Swift.String, signedSessionId: Swift.String) async throws
   @_Concurrency.MainActor func backupKeySharesToGoogleDrive(chainName: Swift.String, accountAddress: Swift.String, googleDriveAccessToken: Swift.String, authToken: Swift.String, signedSessionId: Swift.String, sessionPublicKey: Swift.String?, password: Swift.String?) async throws
   @_Concurrency.MainActor func setPassword(chainName: Swift.String, accountAddress: Swift.String, newPassword: Swift.String, authToken: Swift.String, signedSessionId: Swift.String, sessionPublicKey: Swift.String?) async throws
   @_Concurrency.MainActor func updatePassword(chainName: Swift.String, accountAddress: Swift.String, existingPassword: Swift.String, newPassword: Swift.String, authToken: Swift.String, signedSessionId: Swift.String, sessionPublicKey: Swift.String?) async throws
@@ -805,7 +815,7 @@ public enum DynamicWaasLockPolicy : Swift.Equatable, Swift.Sendable {
   }
 }
 @_Concurrency.MainActor final public class DynamicWaasEngine {
-  @_Concurrency.MainActor public init(storage: DynamicSdkCore.DynamicSecureStorage, lockPolicy: DynamicSdkWaas.DynamicWaasLockPolicy = .none, signedSessionIdProvider: (() async -> Swift.String?)? = nil, onUnauthorized: ((Swift.String) -> Swift.Void)? = nil)
+  @_Concurrency.MainActor public init(storage: DynamicSdkCore.DynamicSecureStorage, lockPolicy: DynamicSdkWaas.DynamicWaasLockPolicy = .none, signedSessionIdProvider: (() async -> Swift.String?)? = nil, onUnauthorized: ((Swift.String) -> Swift.Void)? = nil, logSink: ((Swift.String, Swift.String) -> Swift.Void)? = nil)
   @_Concurrency.MainActor final public func initialize(environmentId: Swift.String, chainName: Swift.String, authToken: Swift.String, apiBaseUrl: Swift.String, hostOrigin: Swift.String?) async throws
   @_Concurrency.MainActor final public func createWallet(payloadJson: Swift.String) async throws -> Swift.String
   @_Concurrency.MainActor final public func importPrivateKey(payloadJson: Swift.String) async throws -> Swift.String
@@ -817,7 +827,7 @@ public enum DynamicWaasLockPolicy : Swift.Equatable, Swift.Sendable {
   @_Concurrency.MainActor final public func signTypedData(payloadJson: Swift.String) async throws -> Swift.String
   @_Concurrency.MainActor final public func signTransaction(payloadJson: Swift.String) async throws -> Swift.String
   @_Concurrency.MainActor final public func getWalletRecoveryState(payloadJson: Swift.String) async throws -> Swift.String
-  @_Concurrency.MainActor final public func unlockWallet(payloadJson: Swift.String) async throws -> Swift.String
+  @_Concurrency.MainActor final public func unlockWallet(payloadJson: Swift.String) async throws
   @_Concurrency.MainActor final public func backupKeySharesToGoogleDrive(payloadJson: Swift.String) async throws
   @_Concurrency.MainActor final public func setPassword(payloadJson: Swift.String) async throws
   @_Concurrency.MainActor final public func updatePassword(payloadJson: Swift.String) async throws
@@ -826,7 +836,7 @@ public enum DynamicWaasLockPolicy : Swift.Equatable, Swift.Sendable {
   @_Concurrency.MainActor final public func revokeDelegation(payloadJson: Swift.String) async throws
   @_Concurrency.MainActor final public func refreshWalletAccountShares(payloadJson: Swift.String) async throws
   @_Concurrency.MainActor final public func createOfflineRecoveryShares(payloadJson: Swift.String) async throws
-  @_Concurrency.MainActor final public func exportPrivateKey(environmentId: Swift.String, apiBaseUrl: Swift.String, hostOrigin: Swift.String?, payloadJson: Swift.String) async throws
+  @_Concurrency.MainActor final public func exportPrivateKey(environmentId: Swift.String, apiBaseUrl: Swift.String, hostOrigin: Swift.String?, payloadJson: Swift.String, optionsJson: Swift.String?, onStateChange: ((Swift.String) -> Swift.Void)?) async throws
   @_Concurrency.MainActor final public func destroy()
   @objc deinit
 }

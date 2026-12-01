@@ -172,7 +172,7 @@ fun HomeView(
             wallets.forEach { wallet ->
                 val isPrimary = wallet.id == primaryWalletId
                 // Tap the card itself to open Details — no separate "Details"
-                // button, matching examples/flutter-app's WalletCard.onPressed
+                // button, matching apps/examples/flutter-app's WalletCard.onPressed
                 // (the reference this demo is styled after).
                 Card(Modifier.fillMaxWidth().padding(vertical = 6.dp).clickable { onDetails(wallet) }) {
                     Column(Modifier.padding(12.dp)) {
