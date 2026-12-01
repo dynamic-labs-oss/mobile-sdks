@@ -142,7 +142,7 @@ public class HomePage : ContentPage
             Content = cardLayout,
         };
         // Tap the card itself to open Details — no separate "Details" button,
-        // matching examples/flutter-app's WalletCard.onPressed (the reference
+        // matching apps/examples/flutter-app's WalletCard.onPressed (the reference
         // this demo is styled after). The action buttons stay for the
         // operations that AREN'T "go look at this wallet".
         var tap = new TapGestureRecognizer();

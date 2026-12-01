@@ -27,6 +27,10 @@ import com.dynamic.sdk.BusinessAccountClient
 import com.dynamic.sdk.DynamicClient
 import com.dynamic.sdk.EvmNetwork
 import com.dynamic.sdk.ExportPrivateKeyClient
+import com.dynamic.sdk.ExportPrivateKeyColorScheme
+import com.dynamic.sdk.ExportPrivateKeyOptions
+import com.dynamic.sdk.ExportPrivateKeyTexts
+import com.dynamic.sdk.ExportPrivateKeyTheme
 import com.dynamic.sdk.SolanaNetwork
 import com.dynamic.sdk.SuiNetwork
 import com.dynamic.sdk.StellarNetwork
@@ -169,7 +173,19 @@ object Sdk {
         // Opt-in embedded wallets (WaaS), then the chain extensions over it.
         client.useWaas(context, activityProvider)
         // Opt-in private-key export (native WebView engine, independent of useWaas()).
-        client.useExportPrivateKey(context, activityProvider)
+        // The export card style is set once here; calling useExportPrivateKey again replaces it.
+        client.useExportPrivateKey(
+            context,
+            activityProvider,
+            ExportPrivateKeyOptions(
+                theme = ExportPrivateKeyTheme(colorScheme = ExportPrivateKeyColorScheme.System),
+                texts = ExportPrivateKeyTexts(
+                    title = "Private Key",
+                    warning = "Never share this key",
+                    doneButton = "Done",
+                ),
+            ),
+        )
         // Opt-in external wallets (MetaMask, ...) over native WalletConnect.
         // No projectId or app identity here: the SDK reads the projectId from
         // the environment's settings and the rest from the client config,

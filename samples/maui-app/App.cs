@@ -84,7 +84,9 @@ public class App : Application
                 // Opt-in embedded wallets (WaaS, native WebView engine).
                 .UseWaas()
                 // Opt-in private-key export (native WebView engine, independent of UseWaas()).
-                .UseExportPrivateKey()
+                // The export screen's texts are set once here, for every export.
+                .UseExportPrivateKey(new ExportPrivateKeyOptions(
+                    texts: new ExportPrivateKeyTexts(title: "Your private key", warning: "Never share this key", doneButton: "Done")))
                 // Opt-in external wallets (MetaMask, ...) over native
                 // WalletConnect. No projectId or app identity here: the SDK
                 // reads the projectId from the environment's settings and the

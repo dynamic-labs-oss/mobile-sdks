@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!-- Full-parity MAUI demo of the generated C# SDK, driving the SHARED native
-       WaaS/secure-storage/OAuth via Dynamic.Sdk.Mobile. Mirrors examples/flutter-app. -->
+       WaaS/secure-storage/OAuth via Dynamic.Sdk.Mobile. Mirrors apps/examples/flutter-app. -->
   <PropertyGroup>
     <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
-    <DynamicSdkVersion>2.0.0-beta.3</DynamicSdkVersion>
+    <DynamicSdkVersion>2.0.0-beta.4</DynamicSdkVersion>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <OutputType>Exe</OutputType>
     <UseMaui>true</UseMaui>
@@ -50,7 +50,7 @@
     <MauiSplashScreen Include="Resources\Splash\splash.png" Color="#FFFFFF" BaseSize="268,268" />
     <!-- dynamic_logo.png / login_background.png, pulled from the Dynamic
          Flutter SDK example app (flutter-sdk/example/assets) — same brand
-         assets as examples/flutter-app's, not placeholders. -->
+         assets as apps/examples/flutter-app's, not placeholders. -->
     <MauiImage Include="Resources\Images\*.png" />
   </ItemGroup>
 

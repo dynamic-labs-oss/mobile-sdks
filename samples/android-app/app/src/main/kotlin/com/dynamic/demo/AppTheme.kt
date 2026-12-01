@@ -1,5 +1,5 @@
 // Design tokens + Compose theme ported from the Dynamic Flutter SDK example
-// app (via examples/flutter-app/lib/style/*.dart, itself verified bit-for-bit
+// app (via apps/examples/flutter-app/lib/style/*.dart, itself verified bit-for-bit
 // against flutter-sdk/example): same 7-color palette, same 8-value spacing
 // scale, radius-10 flat-bordered look. Compose has no "implicit style"
 // mechanism as direct as Flutter's ThemeData or MAUI's no-key Style, so the
