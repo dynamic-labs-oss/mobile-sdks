@@ -503,8 +503,15 @@ public struct VerifyResponse : Swift.Codable, Swift.Sendable {
 }
 public struct StoredSession : Swift.Codable, Swift.Sendable {
   public let token: Swift.String?
+  public let sessionKeys: Swift.String?
   public let sessionExpiration: Swift.Int64?
-  public init(token: Swift.String? = nil, sessionExpiration: Swift.Int64? = nil)
+  public init(token: Swift.String? = nil, sessionKeys: Swift.String? = nil, sessionExpiration: Swift.Int64? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct LegacyStoredSession : Swift.Codable, Swift.Sendable {
+  public let value: DynamicSdkCore.StoredSession?
+  public init(value: DynamicSdkCore.StoredSession? = nil)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
@@ -1492,6 +1499,7 @@ final public class DynamicDeviceSigner {
   public init(tag: Swift.String = "com.dynamic.sdk.devicekey")
   final public func reset()
   final public func publicKeyHex() throws -> Swift.String
+  final public func selectSessionKey(expectedPublicKey: Swift.String, legacyTag: Swift.String = "session", environmentId: Swift.String? = nil) throws
   final public func signNonce(_ nonce: Swift.String) throws -> Swift.String
   @objc deinit
 }
@@ -1532,6 +1540,15 @@ final public class DynamicSecureStorage {
   final public func removeItem(key: Swift.String)
   public static func zero(_ data: inout Foundation.Data)
   @objc deinit
+}
+public enum LegacyStorageMigrator {
+  public static func sessionPublicKey(_ raw: Swift.String?) -> Swift.String?
+  public static func recoverSessionPublicKey(_ currentRaw: Swift.String?, legacyRaw: Swift.String?) -> Swift.String?
+  public static func legacySession(key: Swift.String) -> Swift.String?
+  public static let legacyServices: [Swift.String]
+  @discardableResult
+  public static func migrateLegacyWebViewSdkStorage(into target: DynamicSdkCore.DynamicSecureStorage = DynamicSecureStorage()) -> Swift.Int
+  public static func hasLegacyData() -> Swift.Bool
 }
 extension DynamicSdkCore.AuthClient : Swift.Sendable {}
 extension DynamicSdkCore.DynamicClient : Swift.Sendable {}
