@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0-beta.5
+
+### Fixes
+
+- **release:** run the public release workflow on ubuntu-latest ([#383](https://github.com/dynamic-labs/mobile-sdks/pull/383))
+- **deps:** override cross-spawn to \>=7.1.0 \<8.0.0 (GHSA-ghv9-86vm-4v8m) ([#384](https://github.com/dynamic-labs/mobile-sdks/pull/384))
+
 ## 2.0.0-beta.4
 
 ### Features
