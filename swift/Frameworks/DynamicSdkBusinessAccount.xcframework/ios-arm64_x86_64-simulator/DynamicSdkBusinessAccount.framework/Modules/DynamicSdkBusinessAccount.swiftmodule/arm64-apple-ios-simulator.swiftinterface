@@ -193,7 +193,8 @@ public struct BusinessAccountActionRequired : Swift.Codable, Swift.Sendable {
   public let intent: [Swift.String : DynamicSdkCore.DynamicJsonValue]
   public let proposalId: Swift.String
   public let approvalRequirements: [DynamicSdkWaas.BusinessAccountApprovalRequirement]
-  public init(reason: Swift.String, intent: [Swift.String : DynamicSdkCore.DynamicJsonValue], proposalId: Swift.String, approvalRequirements: [DynamicSdkWaas.BusinessAccountApprovalRequirement])
+  public let unsatisfiable: Swift.Bool?
+  public init(reason: Swift.String, intent: [Swift.String : DynamicSdkCore.DynamicJsonValue], proposalId: Swift.String, approvalRequirements: [DynamicSdkWaas.BusinessAccountApprovalRequirement], unsatisfiable: Swift.Bool? = nil)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
@@ -201,7 +202,8 @@ public struct BusinessAccountExecutionPending : Swift.Codable, Swift.Sendable {
   public let reason: Swift.String
   public let intent: [Swift.String : DynamicSdkCore.DynamicJsonValue]
   public let approvalRequirements: [DynamicSdkWaas.BusinessAccountApprovalRequirement]?
-  public init(reason: Swift.String, intent: [Swift.String : DynamicSdkCore.DynamicJsonValue], approvalRequirements: [DynamicSdkWaas.BusinessAccountApprovalRequirement]? = nil)
+  public let unsatisfiable: Swift.Bool?
+  public init(reason: Swift.String, intent: [Swift.String : DynamicSdkCore.DynamicJsonValue], approvalRequirements: [DynamicSdkWaas.BusinessAccountApprovalRequirement]? = nil, unsatisfiable: Swift.Bool? = nil)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
