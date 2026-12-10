@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0-beta.6
+
+### Features
+
+- **business-accounts:** accept unsatisfiable approval rules on mobile ([#4312](https://github.com/dynamic-labs/dynamic-js-sdk/pull/4312))
+- **yield:** add Sentora queued withdrawals to mobile SDKs ([#4375](https://github.com/dynamic-labs/dynamic-js-sdk/pull/4375))
+
+### Fixes
+
+- **release:** resolve Flutter packages before native SDK analysis ([#4317](https://github.com/dynamic-labs/dynamic-js-sdk/pull/4317))
+- **sdks:** resume every signing proposal action on mobile ([#4330](https://github.com/dynamic-labs/dynamic-js-sdk/pull/4330))
+- **native-mobile-sdks:** stabilize Flutter wallet and client recovery ([#4333](https://github.com/dynamic-labs/dynamic-js-sdk/pull/4333))
+- **business-accounts:** gate mobile unsatisfiable refusals on 400 ([#4364](https://github.com/dynamic-labs/dynamic-js-sdk/pull/4364))
+
 ## 2.0.0-beta.5
 
 ### Fixes

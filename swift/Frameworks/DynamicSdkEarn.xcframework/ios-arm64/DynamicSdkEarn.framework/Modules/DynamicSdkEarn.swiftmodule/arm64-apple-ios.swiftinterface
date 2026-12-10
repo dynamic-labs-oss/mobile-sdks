@@ -30,10 +30,11 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor func getPosition(vaultId: Swift.String, ownerAddress: Swift.String) async throws -> DynamicSdkEarn.YieldVaultPosition
   @_Concurrency.MainActor func getPerformance(vaultId: Swift.String, ownerAddress: Swift.String) async throws -> DynamicSdkEarn.YieldVaultPositionPerformance
   @_Concurrency.MainActor func getEarnings(ownerAddress: Swift.String, chainId: Swift.String) async throws -> DynamicSdkEarn.YieldEarnings
+  @_Concurrency.MainActor func getPendingWithdrawals(vaultId: Swift.String, ownerAddress: Swift.String) async throws -> [DynamicSdkEarn.YieldPendingWithdrawal]
   @_Concurrency.MainActor func getRewards(vaultId: Swift.String, ownerAddress: Swift.String) async throws -> [DynamicSdkEarn.YieldVaultReward]
   @_Concurrency.MainActor func deposit(vaultId: Swift.String, ownerAddress: Swift.String, amount: Swift.String, receiverAddress: Swift.String?, sponsored: Swift.Bool?, onStepChange: ((DynamicSdkEarn.YieldExecutionStep) -> Swift.Void)?, onTransactionStepChange: ((DynamicSdkEarn.YieldTransactionProgress) -> Swift.Void)?) async throws -> DynamicSdkEarn.YieldTransactionResult
-  @_Concurrency.MainActor func withdraw(vaultId: Swift.String, ownerAddress: Swift.String, amount: Swift.String, receiverAddress: Swift.String?, sponsored: Swift.Bool?, onStepChange: ((DynamicSdkEarn.YieldExecutionStep) -> Swift.Void)?, onTransactionStepChange: ((DynamicSdkEarn.YieldTransactionProgress) -> Swift.Void)?) async throws -> DynamicSdkEarn.YieldTransactionResult
-  @_Concurrency.MainActor func claimRewards(vaultId: Swift.String, ownerAddress: Swift.String, sponsored: Swift.Bool?, onStepChange: ((DynamicSdkEarn.YieldExecutionStep) -> Swift.Void)?, onTransactionStepChange: ((DynamicSdkEarn.YieldTransactionProgress) -> Swift.Void)?) async throws -> DynamicSdkEarn.YieldTransactionResult
+  @_Concurrency.MainActor func withdraw(vaultId: Swift.String, ownerAddress: Swift.String, amount: Swift.String, receiverAddress: Swift.String?, sponsored: Swift.Bool?, onStepChange: ((DynamicSdkEarn.YieldExecutionStep) -> Swift.Void)?, onTransactionStepChange: ((DynamicSdkEarn.YieldTransactionProgress) -> Swift.Void)?, instant: Swift.Bool?) async throws -> DynamicSdkEarn.YieldTransactionResult
+  @_Concurrency.MainActor func claimRewards(vaultId: Swift.String, ownerAddress: Swift.String, sponsored: Swift.Bool?, onStepChange: ((DynamicSdkEarn.YieldExecutionStep) -> Swift.Void)?, onTransactionStepChange: ((DynamicSdkEarn.YieldTransactionProgress) -> Swift.Void)?, claimDate: DynamicSdkEarn.YieldClaimDate?) async throws -> DynamicSdkEarn.YieldTransactionResult
 }
 @_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class EarnClientImpl : DynamicSdkEarn.EarnClient, DynamicSdkCore.DynamicExtension {
   @_Concurrency.MainActor final public let name: Swift.String
@@ -44,10 +45,11 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor final public func getPosition(vaultId: Swift.String, ownerAddress: Swift.String) async throws -> DynamicSdkEarn.YieldVaultPosition
   @_Concurrency.MainActor final public func getPerformance(vaultId: Swift.String, ownerAddress: Swift.String) async throws -> DynamicSdkEarn.YieldVaultPositionPerformance
   @_Concurrency.MainActor final public func getEarnings(ownerAddress: Swift.String, chainId: Swift.String) async throws -> DynamicSdkEarn.YieldEarnings
+  @_Concurrency.MainActor final public func getPendingWithdrawals(vaultId: Swift.String, ownerAddress: Swift.String) async throws -> [DynamicSdkEarn.YieldPendingWithdrawal]
   @_Concurrency.MainActor final public func getRewards(vaultId: Swift.String, ownerAddress: Swift.String) async throws -> [DynamicSdkEarn.YieldVaultReward]
   @_Concurrency.MainActor final public func deposit(vaultId: Swift.String, ownerAddress: Swift.String, amount: Swift.String, receiverAddress: Swift.String? = nil, sponsored: Swift.Bool? = nil, onStepChange: ((DynamicSdkEarn.YieldExecutionStep) -> Swift.Void)? = nil, onTransactionStepChange: ((DynamicSdkEarn.YieldTransactionProgress) -> Swift.Void)? = nil) async throws -> DynamicSdkEarn.YieldTransactionResult
-  @_Concurrency.MainActor final public func withdraw(vaultId: Swift.String, ownerAddress: Swift.String, amount: Swift.String, receiverAddress: Swift.String? = nil, sponsored: Swift.Bool? = nil, onStepChange: ((DynamicSdkEarn.YieldExecutionStep) -> Swift.Void)? = nil, onTransactionStepChange: ((DynamicSdkEarn.YieldTransactionProgress) -> Swift.Void)? = nil) async throws -> DynamicSdkEarn.YieldTransactionResult
-  @_Concurrency.MainActor final public func claimRewards(vaultId: Swift.String, ownerAddress: Swift.String, sponsored: Swift.Bool? = nil, onStepChange: ((DynamicSdkEarn.YieldExecutionStep) -> Swift.Void)? = nil, onTransactionStepChange: ((DynamicSdkEarn.YieldTransactionProgress) -> Swift.Void)? = nil) async throws -> DynamicSdkEarn.YieldTransactionResult
+  @_Concurrency.MainActor final public func withdraw(vaultId: Swift.String, ownerAddress: Swift.String, amount: Swift.String, receiverAddress: Swift.String? = nil, sponsored: Swift.Bool? = nil, onStepChange: ((DynamicSdkEarn.YieldExecutionStep) -> Swift.Void)? = nil, onTransactionStepChange: ((DynamicSdkEarn.YieldTransactionProgress) -> Swift.Void)? = nil, instant: Swift.Bool? = nil) async throws -> DynamicSdkEarn.YieldTransactionResult
+  @_Concurrency.MainActor final public func claimRewards(vaultId: Swift.String, ownerAddress: Swift.String, sponsored: Swift.Bool? = nil, onStepChange: ((DynamicSdkEarn.YieldExecutionStep) -> Swift.Void)? = nil, onTransactionStepChange: ((DynamicSdkEarn.YieldTransactionProgress) -> Swift.Void)? = nil, claimDate: DynamicSdkEarn.YieldClaimDate? = nil) async throws -> DynamicSdkEarn.YieldTransactionResult
   @objc deinit
 }
 @_Concurrency.MainActor final public class EarnExtension : DynamicSdkCore.DynamicExtension {
@@ -207,7 +209,8 @@ public struct YieldSigningPayload : Swift.Codable, Swift.Sendable {
 public struct YieldVaultActionResponse : Swift.Codable, Swift.Sendable {
   public let vaultId: Swift.String
   public let signingPayload: DynamicSdkEarn.YieldSigningPayload
-  public init(vaultId: Swift.String, signingPayload: DynamicSdkEarn.YieldSigningPayload)
+  public let withdrawalDetails: DynamicSdkEarn.YieldWithdrawalDetails?
+  public init(vaultId: Swift.String, signingPayload: DynamicSdkEarn.YieldSigningPayload, withdrawalDetails: DynamicSdkEarn.YieldWithdrawalDetails? = nil)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
@@ -221,7 +224,8 @@ public struct YieldTransactionProgress : Swift.Codable, Swift.Sendable {
 }
 public struct YieldTransactionResult : Swift.Codable, Swift.Sendable {
   public let transactionHash: Swift.String
-  public init(transactionHash: Swift.String)
+  public let withdrawalDetails: DynamicSdkEarn.YieldWithdrawalDetails?
+  public init(transactionHash: Swift.String, withdrawalDetails: DynamicSdkEarn.YieldWithdrawalDetails? = nil)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
@@ -229,13 +233,48 @@ public struct YieldVaultActionRequest : Swift.Codable, Swift.Sendable {
   public let ownerAddress: Swift.String
   public let amount: Swift.String
   public let receiverAddress: Swift.String?
-  public init(ownerAddress: Swift.String, amount: Swift.String, receiverAddress: Swift.String? = nil)
+  public let instant: Swift.Bool?
+  public init(ownerAddress: Swift.String, amount: Swift.String, receiverAddress: Swift.String? = nil, instant: Swift.Bool? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct YieldClaimDate : Swift.Codable, Swift.Sendable {
+  public let year: Swift.Int
+  public let month: Swift.Int
+  public let day: Swift.Int
+  public init(year: Swift.Int, month: Swift.Int, day: Swift.Int)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct YieldPendingWithdrawal : Swift.Codable, Swift.Sendable {
+  public let claimDate: DynamicSdkEarn.YieldClaimDate
+  public let claimableAt: Swift.String?
+  public let assets: Swift.String?
+  public let shares: Swift.String
+  public let status: Swift.String
+  public init(claimDate: DynamicSdkEarn.YieldClaimDate, claimableAt: Swift.String? = nil, assets: Swift.String? = nil, shares: Swift.String, status: Swift.String)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct YieldPendingWithdrawalsResponse : Swift.Codable, Swift.Sendable {
+  public let withdrawals: [DynamicSdkEarn.YieldPendingWithdrawal]
+  public init(withdrawals: [DynamicSdkEarn.YieldPendingWithdrawal])
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct YieldWithdrawalDetails : Swift.Codable, Swift.Sendable {
+  public let assets: Swift.String
+  public let fee: Swift.String
+  public let claimDate: DynamicSdkEarn.YieldClaimDate?
+  public let claimableAt: Swift.String?
+  public init(assets: Swift.String, fee: Swift.String, claimDate: DynamicSdkEarn.YieldClaimDate? = nil, claimableAt: Swift.String? = nil)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
 public struct YieldVaultClaimRequest : Swift.Codable, Swift.Sendable {
   public let ownerAddress: Swift.String
-  public init(ownerAddress: Swift.String)
+  public let claimDate: DynamicSdkEarn.YieldClaimDate?
+  public init(ownerAddress: Swift.String, claimDate: DynamicSdkEarn.YieldClaimDate? = nil)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
