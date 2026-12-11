@@ -49,11 +49,11 @@
         {
           "name": "dynamic-sdk-internal-waas-engine-2.0.0-beta.6.aar",
           "url": "dynamic-sdk-internal-waas-engine-2.0.0-beta.6.aar",
-          "size": 62342,
-          "sha512": "e0e2d59257cf605e347ed96bb41be4c91ceff523588417f35469b6ff0527c516a3adabbcbf55cf0ea8c981a36881f1e10119c0bff1a59730433b07d84b47feb2",
-          "sha256": "27e1a6554f74970feaa330f2d375ab0254616bcc35244182053f5ef7a5a1e061",
-          "sha1": "75038ec4cb11ae653d9de59a252a35a23f8440bc",
-          "md5": "3301d5a58b98381ba8f503049de3673f"
+          "size": 68435,
+          "sha512": "9fe56b7eaa8c29c388e94313e0e9226ae9c63d0aa5645537890daa590a5a2e2fc23b98a79edc0aff518be959f86ae4afe225683fee27d00a8b5d306f833650cf",
+          "sha256": "0d5a2392cf581f69bdd2db4d480bfbe542540d55f239105356d3f2fc4c278042",
+          "sha1": "cde601ee9c4301cee635f0a9d9ddd9b86fbedefc",
+          "md5": "076989ed77249ddef9994b95d170237e"
         }
       ]
     },
@@ -92,11 +92,11 @@
         {
           "name": "dynamic-sdk-internal-waas-engine-2.0.0-beta.6.aar",
           "url": "dynamic-sdk-internal-waas-engine-2.0.0-beta.6.aar",
-          "size": 62342,
-          "sha512": "e0e2d59257cf605e347ed96bb41be4c91ceff523588417f35469b6ff0527c516a3adabbcbf55cf0ea8c981a36881f1e10119c0bff1a59730433b07d84b47feb2",
-          "sha256": "27e1a6554f74970feaa330f2d375ab0254616bcc35244182053f5ef7a5a1e061",
-          "sha1": "75038ec4cb11ae653d9de59a252a35a23f8440bc",
-          "md5": "3301d5a58b98381ba8f503049de3673f"
+          "size": 68435,
+          "sha512": "9fe56b7eaa8c29c388e94313e0e9226ae9c63d0aa5645537890daa590a5a2e2fc23b98a79edc0aff518be959f86ae4afe225683fee27d00a8b5d306f833650cf",
+          "sha256": "0d5a2392cf581f69bdd2db4d480bfbe542540d55f239105356d3f2fc4c278042",
+          "sha1": "cde601ee9c4301cee635f0a9d9ddd9b86fbedefc",
+          "md5": "076989ed77249ddef9994b95d170237e"
         }
       ]
     }
