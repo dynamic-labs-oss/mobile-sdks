@@ -30,6 +30,11 @@
       <organizationUrl>https://dynamic.xyz</organizationUrl>
     </developer>
   </developers>
+  <scm>
+    <connection>scm:git:https://github.com/dynamic-labs-oss/mobile-sdks.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/dynamic-labs-oss/mobile-sdks.git</developerConnection>
+    <url>https://github.com/dynamic-labs-oss/mobile-sdks</url>
+  </scm>
   <dependencies>
     <dependency>
       <groupId>xyz.dynamic</groupId>
