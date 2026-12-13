@@ -1,0 +1,104 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-export-private-key",
+    "version": "2.0.0-beta.6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.6"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-internal-waas-engine",
+          "version": {
+            "requires": "2.0.0-beta.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-export-private-key-2.0.0-beta.6.aar",
+          "url": "dynamic-sdk-export-private-key-2.0.0-beta.6.aar",
+          "size": 36398,
+          "sha512": "9175f22f2cceb1c8ae4023d6df4044f4138a80cfb7f9813e85acd17ed9de5e9311a12c01cb3d50fa33dce15363784c72eeecd0153236ffd010a005cc56385210",
+          "sha256": "3c0000304b3df8f4913ddff9aa0aebcbc288de46798d1a562426dfd60dd0c9ee",
+          "sha1": "800462d6612745022769a201b119525dd807cb92",
+          "md5": "0cecbfcad2bb0e5b9fbecca882fc0e07"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.6"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-internal-waas-engine",
+          "version": {
+            "requires": "2.0.0-beta.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-export-private-key-2.0.0-beta.6.aar",
+          "url": "dynamic-sdk-export-private-key-2.0.0-beta.6.aar",
+          "size": 36398,
+          "sha512": "9175f22f2cceb1c8ae4023d6df4044f4138a80cfb7f9813e85acd17ed9de5e9311a12c01cb3d50fa33dce15363784c72eeecd0153236ffd010a005cc56385210",
+          "sha256": "3c0000304b3df8f4913ddff9aa0aebcbc288de46798d1a562426dfd60dd0c9ee",
+          "sha1": "800462d6612745022769a201b119525dd807cb92",
+          "md5": "0cecbfcad2bb0e5b9fbecca882fc0e07"
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ options:
     iOS: "15.0"
 packages:
   DynamicSDK:
-    path: ../..
+    path: ../../../..
 targets:
   DynamicDemo:
     type: application

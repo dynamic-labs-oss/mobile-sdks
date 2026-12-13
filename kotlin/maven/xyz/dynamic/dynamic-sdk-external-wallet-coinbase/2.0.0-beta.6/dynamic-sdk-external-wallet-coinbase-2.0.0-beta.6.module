@@ -1,0 +1,97 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-external-wallet-coinbase",
+    "version": "2.0.0-beta.6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-external-wallet",
+          "version": {
+            "requires": "2.0.0-beta.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-external-wallet-coinbase-2.0.0-beta.6.aar",
+          "url": "dynamic-sdk-external-wallet-coinbase-2.0.0-beta.6.aar",
+          "size": 33514,
+          "sha512": "9215d844a31c23808d0fc53a2b7cd2e99256f72bcea610eb67c46c11b8864affbc6221cec0e8bc06775addf9947b1702001b35ff888a42948c71d8f2bd4504f6",
+          "sha256": "6e9d5353fb405caf7b5a06251fa238e1cd88cafdf0587f1a11d467f170ba0e8d",
+          "sha1": "8d4497a595120be8e02e6df760f208c636386163",
+          "md5": "d675abfc5655031aa1634bbe1f780f24"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.web3j",
+          "module": "crypto",
+          "version": {
+            "requires": "4.9.8-hotfix"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-external-wallet",
+          "version": {
+            "requires": "2.0.0-beta.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-external-wallet-coinbase-2.0.0-beta.6.aar",
+          "url": "dynamic-sdk-external-wallet-coinbase-2.0.0-beta.6.aar",
+          "size": 33514,
+          "sha512": "9215d844a31c23808d0fc53a2b7cd2e99256f72bcea610eb67c46c11b8864affbc6221cec0e8bc06775addf9947b1702001b35ff888a42948c71d8f2bd4504f6",
+          "sha256": "6e9d5353fb405caf7b5a06251fa238e1cd88cafdf0587f1a11d467f170ba0e8d",
+          "sha1": "8d4497a595120be8e02e6df760f208c636386163",
+          "md5": "d675abfc5655031aa1634bbe1f780f24"
+        }
+      ]
+    }
+  ]
+}

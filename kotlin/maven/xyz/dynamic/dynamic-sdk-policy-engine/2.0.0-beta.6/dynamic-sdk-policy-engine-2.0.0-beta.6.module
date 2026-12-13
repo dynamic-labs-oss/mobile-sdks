@@ -1,0 +1,104 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-policy-engine",
+    "version": "2.0.0-beta.6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.6"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-waas",
+          "version": {
+            "requires": "2.0.0-beta.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-policy-engine-2.0.0-beta.6.aar",
+          "url": "dynamic-sdk-policy-engine-2.0.0-beta.6.aar",
+          "size": 106449,
+          "sha512": "3db06e0a45e2ea4599bcf5b2665fcc2a882e702c9fd8ba57cec47e097bbeb0dae8fa93f9a2e9bae6cd9aa3fd06ead90ee0973e613771387e5224a6424576a274",
+          "sha256": "0ab67feeb0c5c2ad0fd8afb2107b8846694d37883b17f52bdb01e68437656ef3",
+          "sha1": "62894a9302d917d2e2e088116049fed6e4d20374",
+          "md5": "74d6d739388cefcb15157d9a009dc46e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.6"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-waas",
+          "version": {
+            "requires": "2.0.0-beta.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-policy-engine-2.0.0-beta.6.aar",
+          "url": "dynamic-sdk-policy-engine-2.0.0-beta.6.aar",
+          "size": 106449,
+          "sha512": "3db06e0a45e2ea4599bcf5b2665fcc2a882e702c9fd8ba57cec47e097bbeb0dae8fa93f9a2e9bae6cd9aa3fd06ead90ee0973e613771387e5224a6424576a274",
+          "sha256": "0ab67feeb0c5c2ad0fd8afb2107b8846694d37883b17f52bdb01e68437656ef3",
+          "sha1": "62894a9302d917d2e2e088116049fed6e4d20374",
+          "md5": "74d6d739388cefcb15157d9a009dc46e"
+        }
+      ]
+    }
+  ]
+}

@@ -849,6 +849,7 @@ public enum DynamicError : Swift.Error, Swift.Sendable {
   case state(reason: Swift.String)
   case storage(reason: Swift.String)
   case businessAccountIntentRequired(intent: [Swift.String : DynamicSdkCore.DynamicJsonValue])
+  case businessAccountUnsatisfiableRequirements(unsatisfiableRequirementIds: [Swift.String])
   case named(any DynamicSdkCore.DynamicNamedError)
 }
 public struct DynamicConfig : Swift.Sendable {
