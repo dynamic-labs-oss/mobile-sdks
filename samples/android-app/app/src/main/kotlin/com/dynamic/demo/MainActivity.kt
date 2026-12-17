@@ -41,6 +41,7 @@ import com.dynamic.demo.screens.SignTypedDataView
 import com.dynamic.demo.screens.SignView
 import com.dynamic.demo.screens.SplashView
 import com.dynamic.demo.screens.StepUpScreenView
+import com.dynamic.demo.screens.EarnView
 import com.dynamic.demo.screens.WalletDetailsView
 import com.dynamic.demo.screens.WalletPasswordView
 import com.dynamic.sdk.DynamicException
@@ -98,6 +99,7 @@ private sealed interface Screen {
     data class Sign(val user: SdkUser, val wallet: Wallet) : Screen
     data class SignTypedData(val user: SdkUser, val wallet: Wallet) : Screen
     data class Send(val user: SdkUser, val wallet: Wallet) : Screen
+    data class Earn(val user: SdkUser, val wallet: Wallet) : Screen
     data class ExportKey(val user: SdkUser, val wallet: Wallet) : Screen
     data class WalletPassword(val user: SdkUser, val wallet: Wallet) : Screen
     data class Profile(val user: SdkUser) : Screen
@@ -258,6 +260,7 @@ private fun App() {
                     onSign = { screen = Screen.Sign(current.user, current.wallet) },
                     onSignTypedData = { screen = Screen.SignTypedData(current.user, current.wallet) },
                     onSend = { screen = Screen.Send(current.user, current.wallet) },
+                    onEarn = { screen = Screen.Earn(current.user, current.wallet) },
                     onExportKey = { screen = Screen.ExportKey(current.user, current.wallet) },
                     onWalletPassword = { screen = Screen.WalletPassword(current.user, current.wallet) },
                 )
@@ -275,6 +278,12 @@ private fun App() {
                     wallet = current.wallet,
                     snackbar = snackbar,
                     // Only reachable from Wallet Details (EVM-only action).
+                    onBack = { screen = Screen.WalletDetails(current.user, current.wallet) },
+                )
+
+                is Screen.Earn -> EarnView(
+                    wallet = current.wallet,
+                    snackbar = snackbar,
                     onBack = { screen = Screen.WalletDetails(current.user, current.wallet) },
                 )
 

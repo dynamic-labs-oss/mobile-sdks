@@ -17,6 +17,8 @@ import com.dynamic.sdk.businessaccount.useBusinessAccount
 import com.dynamic.sdk.evm.EvmExtension
 import com.dynamic.sdk.evm.evm
 import com.dynamic.sdk.evm.useEvm
+import com.dynamic.sdk.earn
+import com.dynamic.sdk.earn.solana.useEarnSolana
 import com.dynamic.sdk.earn.useEarn
 import com.dynamic.sdk.externalwallet.ReownExternalWalletProvider
 import com.dynamic.sdk.ExternalWalletExtension
@@ -25,6 +27,7 @@ import com.dynamic.sdk.externalwallet.phantom.SolflareMechanism
 import com.dynamic.sdk.BtcNetwork
 import com.dynamic.sdk.BusinessAccountClient
 import com.dynamic.sdk.DynamicClient
+import com.dynamic.sdk.EarnClient
 import com.dynamic.sdk.EvmNetwork
 import com.dynamic.sdk.ExportPrivateKeyClient
 import com.dynamic.sdk.ExportPrivateKeyColorScheme
@@ -114,6 +117,9 @@ object Sdk {
         EvmNetwork(84532L, "https://sepolia.base.org", "Base Sepolia"),
         EvmNetwork(1L, "https://ethereum-rpc.publicnode.com", "Ethereum"),
         EvmNetwork(137L, "https://polygon-bor-rpc.publicnode.com", "Polygon"),
+        EvmNetwork(8453L, "https://mainnet.base.org", "Base"),
+        EvmNetwork(988L, "https://rpc.stable.xyz", "Stable Mainnet"),
+        EvmNetwork(143L, "https://rpc-mainnet.monadinfra.com", "Monad Mainnet"),
     )
 
     // Solana networks the demo supports. The first (devnet) is the initial
@@ -203,6 +209,9 @@ object Sdk {
         client.useEvm(EVM_NETWORKS)
         client.useEarn()
         client.useSolana(SOLANA_NETWORKS)
+        // Opt-in Solana vault execution: registers the SOL executor with
+        // the Earn router installed by useEarn() above.
+        client.useEarnSolana()
         client.useBtc(BTC_NETWORKS)
         client.useSui(SUI_NETWORKS)
         client.useStellar(STELLAR_NETWORKS)
@@ -218,6 +227,8 @@ object Sdk {
     val waas: WaasClient get() = client.waas
 
     val exportPrivateKey: ExportPrivateKeyClient get() = client.exportPrivateKey
+
+    val earn: EarnClient get() = client.earn
 
     val evm: EvmExtension get() = client.evm
 

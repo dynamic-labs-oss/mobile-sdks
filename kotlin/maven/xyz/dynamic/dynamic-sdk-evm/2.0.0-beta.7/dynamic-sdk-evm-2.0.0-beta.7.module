@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-evm",
+    "version": "2.0.0-beta.7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.7"
+          }
+        },
+        {
+          "group": "org.web3j",
+          "module": "core",
+          "version": {
+            "requires": "4.12.3"
+          },
+          "excludes": [
+            {
+              "group": "io.netty",
+              "module": "*"
+            }
+          ]
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-evm-2.0.0-beta.7.aar",
+          "url": "dynamic-sdk-evm-2.0.0-beta.7.aar",
+          "size": 70293,
+          "sha512": "d5d7498309f811c702c1694cfd7410f66339e99d25b256d6bed4fce7319e672519a6bb81dff81645157b9038195da95c8ce1d9804d728b3dff7ecc57af0fb061",
+          "sha256": "de0c94412abb3bd151506ebd1fea4ba74c41af75fc2dfd93cf95dd4515d9fd83",
+          "sha1": "c9a83e09b0d36ac71c9d0ace00383f19ad685b86",
+          "md5": "c053fae74d446a0a66cee1c41b619688"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.7"
+          }
+        },
+        {
+          "group": "org.web3j",
+          "module": "core",
+          "version": {
+            "requires": "4.12.3"
+          },
+          "excludes": [
+            {
+              "group": "io.netty",
+              "module": "*"
+            }
+          ]
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-evm-2.0.0-beta.7.aar",
+          "url": "dynamic-sdk-evm-2.0.0-beta.7.aar",
+          "size": 70293,
+          "sha512": "d5d7498309f811c702c1694cfd7410f66339e99d25b256d6bed4fce7319e672519a6bb81dff81645157b9038195da95c8ce1d9804d728b3dff7ecc57af0fb061",
+          "sha256": "de0c94412abb3bd151506ebd1fea4ba74c41af75fc2dfd93cf95dd4515d9fd83",
+          "sha1": "c9a83e09b0d36ac71c9d0ace00383f19ad685b86",
+          "md5": "c053fae74d446a0a66cee1c41b619688"
+        }
+      ]
+    }
+  ]
+}

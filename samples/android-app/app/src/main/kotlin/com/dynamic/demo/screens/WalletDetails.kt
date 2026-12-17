@@ -45,6 +45,7 @@ fun WalletDetailsView(
     onSign: () -> Unit,
     onSignTypedData: () -> Unit,
     onSend: () -> Unit,
+    onEarn: () -> Unit,
     onExportKey: () -> Unit,
     onWalletPassword: () -> Unit,
 ) {
@@ -209,6 +210,10 @@ fun WalletDetailsView(
             OutlinedButton(onClick = onSend, modifier = Modifier.fillMaxWidth()) {
                 Text(if (wallet.chain == "BTC") "Send Bitcoin" else "Send")
             }
+        }
+        if (wallet.chain == "EVM" || wallet.chain == "SOL") {
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = onEarn, modifier = Modifier.fillMaxWidth()) { Text("Earn") }
         }
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = onWalletPassword, modifier = Modifier.fillMaxWidth()) { Text("Wallet Password") }
