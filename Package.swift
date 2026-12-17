@@ -11,6 +11,7 @@ let package = Package(
         .library(name: "DynamicSdkPolicyEngine", targets: ["DynamicSdkPolicyEngineSupport"]),
         .library(name: "DynamicSdkEvm", targets: ["DynamicSdkEvmSupport"]),
         .library(name: "DynamicSdkEarn", targets: ["DynamicSdkEarnSupport"]),
+        .library(name: "DynamicSdkEarnSolana", targets: ["DynamicSdkEarnSolanaSupport"]),
         .library(name: "DynamicSdkExportPrivateKey", targets: ["DynamicSdkExportPrivateKeySupport"]),
         .library(name: "DynamicSdkExternalWallet", targets: ["DynamicSdkExternalWalletSupport"]),
         .library(name: "DynamicSdkExternalWalletCoinbase", targets: ["DynamicSdkExternalWalletCoinbaseSupport"]),
@@ -33,6 +34,7 @@ let package = Package(
         .binaryTarget(name: "DynamicSdkPolicyEngineBinary", path: "swift/Frameworks/DynamicSdkPolicyEngine.xcframework"),
         .binaryTarget(name: "DynamicSdkEvmBinary", path: "swift/Frameworks/DynamicSdkEvm.xcframework"),
         .binaryTarget(name: "DynamicSdkEarnBinary", path: "swift/Frameworks/DynamicSdkEarn.xcframework"),
+        .binaryTarget(name: "DynamicSdkEarnSolanaBinary", path: "swift/Frameworks/DynamicSdkEarnSolana.xcframework"),
         .binaryTarget(name: "DynamicSdkExportPrivateKeyBinary", path: "swift/Frameworks/DynamicSdkExportPrivateKey.xcframework"),
         .binaryTarget(name: "DynamicSdkExternalWalletBinary", path: "swift/Frameworks/DynamicSdkExternalWallet.xcframework"),
         .binaryTarget(name: "DynamicSdkExternalWalletCoinbaseBinary", path: "swift/Frameworks/DynamicSdkExternalWalletCoinbase.xcframework"),
@@ -96,6 +98,18 @@ let package = Package(
                 .target(name: "SwiftBigIntBinary"),
             ],
             path: "swift/Sources/DynamicSdkEarnSupport"
+        ),
+        .target(
+            name: "DynamicSdkEarnSolanaSupport",
+            dependencies: [
+                .target(name: "DynamicSdkEarnSolanaBinary"),
+                .target(name: "DynamicSdkCoreBinary"),
+                .target(name: "DynamicSdkEarnBinary"),
+                .target(name: "DynamicSdkEvmBinary"),
+                .target(name: "SwiftBigIntBinary"),
+                .target(name: "DynamicSdkSolanaBinary"),
+            ],
+            path: "swift/Sources/DynamicSdkEarnSolanaSupport"
         ),
         .target(
             name: "DynamicSdkExportPrivateKeySupport",
