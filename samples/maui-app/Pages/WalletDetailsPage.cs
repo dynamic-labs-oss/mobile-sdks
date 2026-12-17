@@ -115,6 +115,14 @@ public class WalletDetailsPage : ContentPage
         send.Clicked += async (_, _) => await Navigation.PushAsync(new SendPage(client, wallet));
         children.Add(send);
 
+        // Earn vaults exist for EVM and Solana — see EarnPage.
+        if (wallet.Chain == "EVM" || wallet.Chain == "SOL")
+        {
+            var earn = new Button { Text = "Earn" };
+            earn.Clicked += async (_, _) => await Navigation.PushAsync(new EarnPage(client, wallet));
+            children.Add(earn);
+        }
+
         children.Add(password);
         children.Add(export);
 

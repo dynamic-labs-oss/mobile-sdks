@@ -19,6 +19,7 @@ struct ContentView: View {
             case let .send(wallet): SendView(wallet: wallet)
             case let .exportKey(wallet): ExportKeyView(wallet: wallet)
             case let .walletPassword(wallet): WalletPasswordView(wallet: wallet)
+            case let .earn(wallet): EarnView(wallet: wallet)
             case .profile: ProfileView()
             case .createWallet: CreateWalletView()
             case .importPrivateKey: ImportPrivateKeyView()

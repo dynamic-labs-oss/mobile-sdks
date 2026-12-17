@@ -4,6 +4,7 @@ import DynamicSdkBtc
 import DynamicSdkBusinessAccount
 import DynamicSdkEvm
 import DynamicSdkEarn
+import DynamicSdkEarnSolana
 import DynamicSdkExportPrivateKey
 import DynamicSdkExternalWallet
 import DynamicSdkExternalWalletCoinbase
@@ -61,6 +62,7 @@ enum Screen {
     case send(wallet: Wallet)
     case exportKey(wallet: Wallet)
     case walletPassword(wallet: Wallet)
+    case earn(wallet: Wallet)
     case profile
     case createWallet
     case importPrivateKey
@@ -108,6 +110,9 @@ final class Store: ObservableObject {
         EvmNetwork(chainId: 84532, rpcUrl: "https://sepolia.base.org", name: "Base Sepolia"),
         EvmNetwork(chainId: 1, rpcUrl: "https://ethereum-rpc.publicnode.com", name: "Ethereum"),
         EvmNetwork(chainId: 137, rpcUrl: "https://polygon-bor-rpc.publicnode.com", name: "Polygon"),
+        EvmNetwork(chainId: 8453, rpcUrl: "https://mainnet.base.org", name: "Base"),
+        EvmNetwork(chainId: 988, rpcUrl: "https://rpc.stable.xyz", name: "Stable Mainnet"),
+        EvmNetwork(chainId: 143, rpcUrl: "https://rpc-mainnet.monadinfra.com", name: "Monad Mainnet"),
     ]
 
     // Solana networks the demo supports. The first (devnet) is the initial
@@ -202,35 +207,45 @@ final class Store: ObservableObject {
         Store.externalWallets.handleRedirect(uri: url.absoluteString)
     }
 
-    private let client = DynamicSdk.createDynamicClient(
-        environmentId: Store.currentEnvironmentId,
-        apiBaseUrl: Store.currentApiBaseUrl,
-        appName: "dynamic-ios-demo",
-        universalLink: "https://demo.dynamic.xyz",
-        nativeLink: "dynamicdemo://"
-    )
-    .useWaas()
-    .useExportPrivateKey(options: ExportPrivateKeyOptions(
-      texts: ExportPrivateKeyTexts(warning: "Never share this key")
-    ))
-    // External wallets (MetaMask, ...) over native WalletConnect. No
-    // projectId, app name or return links here: the SDK reads the projectId
-    // from the environment's settings and the rest from the client above,
-    // then hands them to the adapter through initialize(). groupIdentifier
-    // stays an argument because it is an entitlement of THIS app (see
-    // project.yml), not SDK configuration — WalletConnect keeps its session
-    // keys in that keychain group.
-    .useExternalWallet(Store.externalWallets)
-    .useEvm(evmNetworks)
-    .useEarn()
-    .useSolana(solanaNetworks)
-    .useSui(networks: suiNetworks)
-    .useBtc(networks: btcNetworks)
-    .useStellar(stellarNetworks)
-    .useTon(tonNetworks)
-    .useZerodev()
-    .useLegacyWalletUpgrade()
-    .useBusinessAccount()
+    private let client: DynamicClient = {
+        let client = DynamicSdk.createDynamicClient(
+            environmentId: Store.currentEnvironmentId,
+            apiBaseUrl: Store.currentApiBaseUrl,
+            appName: "dynamic-ios-demo",
+            universalLink: "https://demo.dynamic.xyz",
+            nativeLink: "dynamicdemo://"
+        )
+        .useWaas()
+        .useExportPrivateKey(options: ExportPrivateKeyOptions(
+            texts: ExportPrivateKeyTexts(warning: "Never share this key")
+        ))
+        // External wallets (MetaMask, ...) over native WalletConnect. No
+        // projectId, app name or return links here: the SDK reads the projectId
+        // from the environment's settings and the rest from the client above,
+        // then hands them to the adapter through initialize(). groupIdentifier
+        // stays an argument because it is an entitlement of THIS app (see
+        // project.yml), not SDK configuration — WalletConnect keeps its session
+        // keys in that keychain group.
+        .useExternalWallet(Store.externalWallets)
+        .useEvm(evmNetworks)
+        .useEarn()
+        .useSolana(solanaNetworks)
+        .useSui(networks: suiNetworks)
+        .useBtc(networks: btcNetworks)
+        .useStellar(stellarNetworks)
+        .useTon(tonNetworks)
+        .useZerodev()
+        .useLegacyWalletUpgrade()
+        .useBusinessAccount()
+        // Solana vault execution is opt-in: registers the SOL executor with
+        // the Earn router installed by useEarn() above.
+        do {
+            try client.useEarnSolana()
+        } catch {
+            fatalError("Earn must be installed before Solana Earn")
+        }
+        return client
+    }()
 
     @Published var screen: Screen = .splash
     @Published var user: SdkUser?
@@ -747,6 +762,214 @@ final class Store: ObservableObject {
         }
     }
 
+    // ─── Earn (yield vaults) ─────────────────────────────────────────────
+
+    /// Vaults for `chain` ("EVM" / "SOL"). A vault the API sends without a
+    /// chainName predates Solana vaults, so it is an EVM one.
+    func earnVaults(chain: String) async -> [YieldVaultSummary] {
+        let now = Date()
+        if let cached = earnVaultListCache, now.timeIntervalSince(cached.at) < Self.earnCacheSeconds {
+            return Self.vaults(cached.all, onChain: chain)
+        }
+        do {
+            let all = try await client.earn.listVaults()
+            earnVaultListCache = (now, all)
+            return Self.vaults(all, onChain: chain)
+        } catch {
+            toast = message(error)
+            return []
+        }
+    }
+
+    private static func vaults(_ all: [YieldVaultSummary], onChain chain: String) -> [YieldVaultSummary] {
+        all.filter { ($0.chainName ?? "EVM").uppercased() == chain }
+    }
+
+    // Vault lists and vault details are the same for every wallet and move
+    // slowly, so they're fetched once per few minutes however many times the
+    // Earn screen is opened. Positions, rewards and earnings are per wallet and
+    // always fetched live.
+    private static let earnCacheSeconds: TimeInterval = 300
+    private var earnVaultListCache: (at: Date, all: [YieldVaultSummary])?
+    private var earnDetailsCache: [String: (at: Date, details: YieldVaultDetails)] = [:]
+
+    private func earnDetails(_ vaultId: String, using earn: EarnClient) async throws -> YieldVaultDetails {
+        if let cached = earnDetailsCache[vaultId], Date().timeIntervalSince(cached.at) < Self.earnCacheSeconds {
+            return cached.details
+        }
+        let details = try await earn.getDetails(vaultId: vaultId)
+        earnDetailsCache[vaultId] = (Date(), details)
+        return details
+    }
+
+    /// What the Earn screen shows for one selected vault. Each piece loads on
+    /// its own so one failing call (a vault with no position, no rewards
+    /// campaign) leaves the others visible, and `error` says what went wrong
+    /// instead of the screen waiting forever.
+    struct EarnVaultState {
+        var details: YieldVaultDetails?
+        var position: YieldVaultPosition?
+        var rewards: [YieldVaultReward] = []
+        var rewardsSupported = true
+        var error: String?
+    }
+
+    /// `details` / `position` are passed when the caller already holds fresh
+    /// ones (a row from the positions list), so only what's missing is fetched.
+    func earnVaultState(
+        vaultId: String,
+        owner: String,
+        provider: String? = nil,
+        details knownDetails: YieldVaultDetails? = nil,
+        position knownPosition: YieldVaultPosition? = nil
+    ) async -> EarnVaultState {
+        var state = EarnVaultState()
+        let earn: EarnClient
+        do {
+            earn = try client.earn
+        } catch {
+            state.error = message(error)
+            return state
+        }
+        if let knownDetails {
+            state.details = knownDetails
+        } else {
+            do {
+                state.details = try await earnDetails(vaultId, using: earn)
+            } catch {
+                state.error = "Couldn't load the vault: \(message(error))"
+            }
+        }
+        if let knownPosition {
+            state.position = knownPosition
+        } else {
+            do {
+                state.position = try await earn.getPosition(vaultId: vaultId, ownerAddress: owner)
+            } catch {
+                state.error = state.error ?? "Couldn't load your position: \(message(error))"
+            }
+        }
+        let providerName = provider ?? state.details?.provider
+        state.rewardsSupported = providerName.map { !["AAVE", "KAMINO"].contains($0.uppercased()) } ?? true
+        if state.rewardsSupported {
+            state.rewards = (try? await earn.getRewards(vaultId: vaultId, ownerAddress: owner)) ?? []
+        }
+        return state
+    }
+
+    /// A vault in which the wallet holds a non-zero position.
+    struct EarnHolding: Identifiable {
+        let vault: YieldVaultSummary
+        let details: YieldVaultDetails
+        let position: YieldVaultPosition
+        var id: String { vault.vaultId }
+    }
+
+    /// The vaults in `vaults` where `owner` holds funds.
+    ///
+    /// Asking the API about every vault one by one is a burst of requests that
+    /// Dynamic's gateway (Cloudflare) can reject, so this asks once per chain
+    /// for the wallet's indexed earnings, which names the vaults it has used,
+    /// then confirms each of those with a live `getPosition`, one at a time.
+    /// Indexed data can lag a fresh deposit, so `alsoCheck` forces vaults the
+    /// caller just acted on. If a chain's earnings can't be read, that chain's
+    /// vaults are all checked live instead. Anything that still can't be read
+    /// comes back in `failures` (grouped by reason), never as "no funds".
+    func earnHoldings(
+        vaults: [YieldVaultSummary],
+        owner: String,
+        alsoCheck: Set<String> = []
+    ) async -> (held: [EarnHolding], failures: [String]) {
+        let earn: EarnClient
+        do {
+            earn = try client.earn
+        } catch {
+            return ([], [message(error)])
+        }
+        var failed: [(name: String, reason: String)] = []
+        var candidates = alsoCheck
+        for chainId in Set(vaults.map(\.chainId)).sorted() {
+            do {
+                let earnings = try await earn.getEarnings(ownerAddress: owner, chainId: String(chainId))
+                for entry in earnings.vaults {
+                    if let vaultId = entry.vaultId { candidates.insert(vaultId) }
+                }
+            } catch {
+                failed.append(("Earnings on chain \(chainId)", message(error)))
+                for vault in vaults where vault.chainId == chainId { candidates.insert(vault.vaultId) }
+            }
+        }
+        var held: [EarnHolding] = []
+        for vault in vaults where candidates.contains(vault.vaultId) {
+            do {
+                let position = try await earn.getPosition(vaultId: vault.vaultId, ownerAddress: owner)
+                if let amount = Decimal(string: position.assets), amount > 0 {
+                    let details = try await earnDetails(vault.vaultId, using: earn)
+                    held.append(EarnHolding(vault: vault, details: details, position: position))
+                }
+            } catch {
+                failed.append(("\(vault.assetSymbol) · \(vault.curator)", message(error)))
+            }
+            try? await Task.sleep(nanoseconds: 150_000_000)
+        }
+        held.sort { ($0.vault.assetSymbol, $0.vault.curator) < ($1.vault.assetSymbol, $1.vault.curator) }
+        let failures = Dictionary(grouping: failed, by: \.reason)
+            .map { reason, items in "\(items.map(\.name).sorted().joined(separator: ", ")): \(reason)" }
+            .sorted()
+        return (held, failures)
+    }
+
+    enum EarnAction: String { case deposit = "Deposit", withdraw = "Withdraw", claim = "Claim rewards" }
+
+    /// Runs one vault action, reporting each step through `onProgress`.
+    /// Amounts are in the vault asset's display units ("12.5"), as the API takes them.
+    func earn(
+        _ action: EarnAction,
+        vaultId: String,
+        owner: String,
+        amount: String,
+        onProgress: @escaping (String) -> Void
+    ) async -> String? {
+        do {
+            guard await ensureStepUp(scope: "wallet:sign") else { return nil }
+            if action != .claim {
+                guard let value = Decimal(string: amount), value > 0, amount.first?.isNumber == true else {
+                    toast = "Amount must be a number greater than zero, like 0.01"
+                    return nil
+                }
+            }
+            let onStepChange: (YieldExecutionStep) -> Void = { step in
+                onProgress(step == .approval ? "Approving token spend…" : "Sending transaction…")
+            }
+            let onTransactionStepChange: (YieldTransactionProgress) -> Void = { progress in
+                onProgress("Transaction \(progress.ordinal + 1) of \(progress.total)\(progress.label.map { " (\($0))" } ?? "")…")
+            }
+            let earn = try client.earn
+            let result: YieldTransactionResult
+            switch action {
+            case .deposit:
+                result = try await earn.deposit(
+                    vaultId: vaultId, ownerAddress: owner, amount: amount,
+                    onStepChange: onStepChange, onTransactionStepChange: onTransactionStepChange
+                )
+            case .withdraw:
+                result = try await earn.withdraw(
+                    vaultId: vaultId, ownerAddress: owner, amount: amount,
+                    onStepChange: onStepChange, onTransactionStepChange: onTransactionStepChange
+                )
+            case .claim:
+                result = try await earn.claimRewards(
+                    vaultId: vaultId, ownerAddress: owner,
+                    onStepChange: onStepChange, onTransactionStepChange: onTransactionStepChange
+                )
+            }
+            return result.transactionHash
+        } catch {
+            toast = message(error)
+            return nil
+        }
+    }
+
     func waitForSuiTransaction(digest: String) async -> String {
         for attempt in 0..<10 {
             do {
@@ -1075,9 +1298,32 @@ final class Store: ObservableObject {
     }
 
     private func message(_ error: Error) -> String {
-        if case let DynamicError.api(_, _, reason, _) = error { return reason }
-        if case let DynamicError.network(reason) = error { return reason }
-        if case let DynamicError.state(reason) = error { return reason }
-        return "\(error)"
+        if case let DynamicError.api(_, _, reason, _) = error { return readable(reason) }
+        if case let DynamicError.network(reason) = error { return readable(reason) }
+        if case let DynamicError.state(reason) = error { return readable(reason) }
+        return readable("\(error)")
+    }
+
+    /// Makes an error string fit for a screen: an HTML error page (Cloudflare
+    /// and similar gateways answer with one) collapses to its <title>, a known
+    /// revert selector gets a plain-language hint, and anything long is cut.
+    private func readable(_ raw: String) -> String {
+        var text = raw
+        // Search `raw` itself: indices from a lowercased copy aren't valid in
+        // `raw` when lowercasing changes a character's length.
+        if raw.range(of: "<html", options: .caseInsensitive) != nil
+            || raw.range(of: "<!doctype", options: .caseInsensitive) != nil {
+            if let open = raw.range(of: "<title>", options: .caseInsensitive),
+               let close = raw.range(of: "</title>", options: .caseInsensitive, range: open.upperBound..<raw.endIndex) {
+                let title = raw[open.upperBound..<close.lowerBound].trimmingCharacters(in: .whitespacesAndNewlines)
+                text = "The server rejected the request: \(title)"
+            } else {
+                text = "The server answered with an HTML error page instead of data."
+            }
+        }
+        if text.contains("0xe65b7a77") {
+            text += " (TransferFromReverted: the vault couldn't pull the token from this wallet. Check the wallet's balance of the vault's asset, and its approval, on the vault's chain.)"
+        }
+        return text.count > 300 ? String(text.prefix(300)) + "…" : text
     }
 }

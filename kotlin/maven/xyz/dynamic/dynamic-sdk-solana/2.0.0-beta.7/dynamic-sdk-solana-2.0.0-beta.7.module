@@ -1,0 +1,153 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-solana",
+    "version": "2.0.0-beta.7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.7"
+          }
+        },
+        {
+          "group": "com.solanamobile",
+          "module": "web3-solana",
+          "version": {
+            "requires": "0.3.0-beta4"
+          }
+        },
+        {
+          "group": "com.solanamobile",
+          "module": "rpc-solana",
+          "version": {
+            "requires": "0.2.8"
+          }
+        },
+        {
+          "group": "com.solanamobile",
+          "module": "rpc-core",
+          "version": {
+            "requires": "0.2.8"
+          }
+        },
+        {
+          "group": "com.solanamobile",
+          "module": "rpc-okiodriver",
+          "version": {
+            "requires": "0.2.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-solana-2.0.0-beta.7.aar",
+          "url": "dynamic-sdk-solana-2.0.0-beta.7.aar",
+          "size": 53436,
+          "sha512": "1df864546cffa4c7a8f8eff5781f41374654aa7c0a024d549ace8d207c857e55290eececba045903bceafd3fdc0a50f5d2e5f51735b5898c8f9b47aff5a1cb93",
+          "sha256": "f568ad376c445b33a9d2445a444dd9b87709890ca724f798aa8c48e0c25881d2",
+          "sha1": "da81f75a04a210d2fddf3d7cd9b21afb81283e46",
+          "md5": "98cf71431d57381f40563e8d1182967c"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "4.12.0"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.7"
+          }
+        },
+        {
+          "group": "com.solanamobile",
+          "module": "web3-solana",
+          "version": {
+            "requires": "0.3.0-beta4"
+          }
+        },
+        {
+          "group": "com.solanamobile",
+          "module": "rpc-solana",
+          "version": {
+            "requires": "0.2.8"
+          }
+        },
+        {
+          "group": "com.solanamobile",
+          "module": "rpc-core",
+          "version": {
+            "requires": "0.2.8"
+          }
+        },
+        {
+          "group": "com.solanamobile",
+          "module": "rpc-okiodriver",
+          "version": {
+            "requires": "0.2.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-solana-2.0.0-beta.7.aar",
+          "url": "dynamic-sdk-solana-2.0.0-beta.7.aar",
+          "size": 53436,
+          "sha512": "1df864546cffa4c7a8f8eff5781f41374654aa7c0a024d549ace8d207c857e55290eececba045903bceafd3fdc0a50f5d2e5f51735b5898c8f9b47aff5a1cb93",
+          "sha256": "f568ad376c445b33a9d2445a444dd9b87709890ca724f798aa8c48e0c25881d2",
+          "sha1": "da81f75a04a210d2fddf3d7cd9b21afb81283e46",
+          "md5": "98cf71431d57381f40563e8d1182967c"
+        }
+      ]
+    }
+  ]
+}

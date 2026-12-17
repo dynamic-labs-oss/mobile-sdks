@@ -116,6 +116,9 @@ public class App : Application
                 .UseEvm(DemoConfig.EvmNetworks)
                 // Opt-in Solana chain extension (Solnet, signs via WaaS).
                 .UseSolana(DemoConfig.SolanaNetworks)
+                // Opt-in Solana vault execution: registers the SOL executor
+                // with the Earn router installed by UseEarn() above.
+                .UseEarnSolana()
                 .UseStellar(DemoConfig.StellarNetworks)
                 .UseZerodev()
             .UseBtc(DemoConfig.BtcNetworks)

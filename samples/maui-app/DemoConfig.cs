@@ -17,6 +17,9 @@ public static class DemoConfig
         new EvmNetwork(84532, "https://sepolia.base.org", "Base Sepolia"),
         new EvmNetwork(1, "https://ethereum-rpc.publicnode.com", "Ethereum"),
         new EvmNetwork(137, "https://polygon-bor-rpc.publicnode.com", "Polygon"),
+        new EvmNetwork(8453, "https://mainnet.base.org", "Base"),
+        new EvmNetwork(988, "https://rpc.stable.xyz", "Stable Mainnet"),
+        new EvmNetwork(143, "https://rpc-mainnet.monadinfra.com", "Monad Mainnet"),
     };
 
     /// <summary>Solana networks the demo supports (first = initial active network).</summary>

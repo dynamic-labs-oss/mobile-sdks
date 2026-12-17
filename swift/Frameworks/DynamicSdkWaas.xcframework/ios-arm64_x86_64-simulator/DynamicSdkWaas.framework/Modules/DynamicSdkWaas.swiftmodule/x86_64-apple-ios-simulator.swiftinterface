@@ -21,7 +21,7 @@ extension DynamicSdkCore.DynamicClient {
 }
 @_Concurrency.MainActor public protocol WaasClient {
   @_Concurrency.MainActor func getBusinessAccountSigningIntent(proposal: DynamicSdkWaas.BusinessAccountProposal) throws -> DynamicSdkWaas.BusinessAccountSigningIntentResult
-  @_Concurrency.MainActor func resumeSigningProposal(proposal: DynamicSdkWaas.BusinessAccountProposal, chain: Swift.String, accountAddress: Swift.String, password: Swift.String?) async throws -> Swift.String
+  @_Concurrency.MainActor func resumeSigningProposal(proposal: DynamicSdkWaas.BusinessAccountProposal, chain: Swift.String, accountAddress: Swift.String, password: Swift.String?, lifetimeValue: Swift.String?, transactionIndex: Swift.Int?) async throws -> Swift.String
   @_Concurrency.MainActor func resume7702AuthorizationProposal(proposal: DynamicSdkWaas.BusinessAccountProposal, accountAddress: Swift.String, password: Swift.String?) async throws -> DynamicSdkCore.Evm7702Authorization
   @_Concurrency.MainActor func createWalletForBusinessAccount(businessAccountId: Swift.String, chain: Swift.String, password: Swift.String?, thresholdSignatureScheme: Swift.String?) async throws -> DynamicSdkCore.WaasCreatedWallet
   @_Concurrency.MainActor func addBusinessAccountSigner(chain: Swift.String, accountAddress: Swift.String, targetIdentity: DynamicSdkWaas.BusinessAccountTargetIdentity, businessAccountId: Swift.String?, walletId: Swift.String?, signerType: Swift.String?, password: Swift.String?, targetSignerPassword: Swift.String?, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent?, initialSignerRules: [DynamicSdkWaas.WaasPolicyRule]?) async throws -> DynamicSdkWaas.WaasBusinessAccountSignerResponse
@@ -56,7 +56,7 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor final public let name: Swift.String
   @_Concurrency.MainActor final public func install(client: DynamicSdkCore.DynamicClient)
   @_Concurrency.MainActor final public func getBusinessAccountSigningIntent(proposal: DynamicSdkWaas.BusinessAccountProposal) throws -> DynamicSdkWaas.BusinessAccountSigningIntentResult
-  @_Concurrency.MainActor final public func resumeSigningProposal(proposal: DynamicSdkWaas.BusinessAccountProposal, chain: Swift.String, accountAddress: Swift.String, password: Swift.String? = nil) async throws -> Swift.String
+  @_Concurrency.MainActor final public func resumeSigningProposal(proposal: DynamicSdkWaas.BusinessAccountProposal, chain: Swift.String, accountAddress: Swift.String, password: Swift.String? = nil, lifetimeValue: Swift.String? = nil, transactionIndex: Swift.Int? = nil) async throws -> Swift.String
   @_Concurrency.MainActor final public func resume7702AuthorizationProposal(proposal: DynamicSdkWaas.BusinessAccountProposal, accountAddress: Swift.String, password: Swift.String? = nil) async throws -> DynamicSdkCore.Evm7702Authorization
   @_Concurrency.MainActor final public func createWalletForBusinessAccount(businessAccountId: Swift.String, chain: Swift.String, password: Swift.String? = nil, thresholdSignatureScheme: Swift.String? = nil) async throws -> DynamicSdkCore.WaasCreatedWallet
   @_Concurrency.MainActor final public func addBusinessAccountSigner(chain: Swift.String, accountAddress: Swift.String, targetIdentity: DynamicSdkWaas.BusinessAccountTargetIdentity, businessAccountId: Swift.String? = nil, walletId: Swift.String? = nil, signerType: Swift.String? = nil, password: Swift.String? = nil, targetSignerPassword: Swift.String? = nil, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent? = nil, initialSignerRules: [DynamicSdkWaas.WaasPolicyRule]? = nil) async throws -> DynamicSdkWaas.WaasBusinessAccountSignerResponse
@@ -468,7 +468,9 @@ public struct WaasResumeSigningIntentPayload : Swift.Codable, Swift.Sendable {
   public let elevatedAccessToken: Swift.String?
   public let mfaToken: Swift.String?
   public let password: Swift.String?
-  public init(chainName: Swift.String, signedSessionId: Swift.String, authToken: Swift.String, intent: [Swift.String : DynamicSdkCore.DynamicJsonValue], elevatedAccessToken: Swift.String? = nil, mfaToken: Swift.String? = nil, password: Swift.String? = nil)
+  public let lifetimeValue: Swift.String?
+  public let transactionIndex: Swift.Int?
+  public init(chainName: Swift.String, signedSessionId: Swift.String, authToken: Swift.String, intent: [Swift.String : DynamicSdkCore.DynamicJsonValue], elevatedAccessToken: Swift.String? = nil, mfaToken: Swift.String? = nil, password: Swift.String? = nil, lifetimeValue: Swift.String? = nil, transactionIndex: Swift.Int? = nil)
   public func payloadJson() -> Swift.String
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
@@ -604,6 +606,39 @@ public struct BusinessAccountSigningIntentLifetime : Swift.Codable, Swift.Sendab
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
+public struct BusinessAccountSigningIntentStellarMemo : Swift.Codable, Swift.Sendable {
+  public let type: Swift.String
+  public let value: Swift.String?
+  public init(type: Swift.String, value: Swift.String? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct BusinessAccountSigningIntentNestedOperation : Swift.Codable, Swift.Sendable {
+  public let type: Swift.String?
+  public let amount: Swift.String?
+  public let asset: Swift.String?
+  public let destination: Swift.String?
+  public let destAsset: Swift.String?
+  public let destAmount: Swift.String?
+  public let destMin: Swift.String?
+  public let path: [Swift.String]?
+  public let sendAmount: Swift.String?
+  public let sendAsset: Swift.String?
+  public let sendMax: Swift.String?
+  public let startingBalance: Swift.String?
+  public let limit: Swift.String?
+  public let chainName: Swift.String?
+  public let kind: Swift.String?
+  public let chainId: Swift.String?
+  public let feePayer: Swift.String?
+  public let header: DynamicSdkWaas.BusinessAccountSigningIntentSvmHeader?
+  public let instructions: [DynamicSdkWaas.BusinessAccountSigningIntentSvmInstruction]?
+  public let messageVersion: Swift.String?
+  public let staticAccountKeys: [Swift.String]?
+  public init(type: Swift.String? = nil, amount: Swift.String? = nil, asset: Swift.String? = nil, destination: Swift.String? = nil, destAsset: Swift.String? = nil, destAmount: Swift.String? = nil, destMin: Swift.String? = nil, path: [Swift.String]? = nil, sendAmount: Swift.String? = nil, sendAsset: Swift.String? = nil, sendMax: Swift.String? = nil, startingBalance: Swift.String? = nil, limit: Swift.String? = nil, chainName: Swift.String? = nil, kind: Swift.String? = nil, chainId: Swift.String? = nil, feePayer: Swift.String? = nil, header: DynamicSdkWaas.BusinessAccountSigningIntentSvmHeader? = nil, instructions: [DynamicSdkWaas.BusinessAccountSigningIntentSvmInstruction]? = nil, messageVersion: Swift.String? = nil, staticAccountKeys: [Swift.String]? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
 public struct BusinessAccountSigningIntentOperation : Swift.Codable, Swift.Sendable {
   public let chainName: Swift.String
   public let kind: Swift.String
@@ -623,7 +658,13 @@ public struct BusinessAccountSigningIntentOperation : Swift.Codable, Swift.Senda
   public let instructions: [DynamicSdkWaas.BusinessAccountSigningIntentSvmInstruction]?
   public let messageVersion: Swift.String?
   public let staticAccountKeys: [Swift.String]?
-  public init(chainName: Swift.String, kind: Swift.String, payload: Swift.String? = nil, message: Swift.String? = nil, typedData: Swift.String? = nil, rawSign: DynamicSdkWaas.BusinessAccountSigningIntentRawSign? = nil, eip7702Auth: DynamicSdkWaas.WaasEip7702Auth? = nil, chainId: Swift.String? = nil, data: Swift.String? = nil, from: Swift.String? = nil, nonce: Swift.String? = nil, to: Swift.String? = nil, value: Swift.String? = nil, feePayer: Swift.String? = nil, header: DynamicSdkWaas.BusinessAccountSigningIntentSvmHeader? = nil, instructions: [DynamicSdkWaas.BusinessAccountSigningIntentSvmInstruction]? = nil, messageVersion: Swift.String? = nil, staticAccountKeys: [Swift.String]? = nil)
+  public let contractType: Swift.String?
+  public let feeLimit: Swift.String?
+  public let fee: Swift.String?
+  public let source: Swift.String?
+  public let memo: DynamicSdkWaas.BusinessAccountSigningIntentStellarMemo?
+  public let operations: [DynamicSdkWaas.BusinessAccountSigningIntentNestedOperation]?
+  public init(chainName: Swift.String, kind: Swift.String, payload: Swift.String? = nil, message: Swift.String? = nil, typedData: Swift.String? = nil, rawSign: DynamicSdkWaas.BusinessAccountSigningIntentRawSign? = nil, eip7702Auth: DynamicSdkWaas.WaasEip7702Auth? = nil, chainId: Swift.String? = nil, data: Swift.String? = nil, from: Swift.String? = nil, nonce: Swift.String? = nil, to: Swift.String? = nil, value: Swift.String? = nil, feePayer: Swift.String? = nil, header: DynamicSdkWaas.BusinessAccountSigningIntentSvmHeader? = nil, instructions: [DynamicSdkWaas.BusinessAccountSigningIntentSvmInstruction]? = nil, messageVersion: Swift.String? = nil, staticAccountKeys: [Swift.String]? = nil, contractType: Swift.String? = nil, feeLimit: Swift.String? = nil, fee: Swift.String? = nil, source: Swift.String? = nil, memo: DynamicSdkWaas.BusinessAccountSigningIntentStellarMemo? = nil, operations: [DynamicSdkWaas.BusinessAccountSigningIntentNestedOperation]? = nil)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
@@ -707,6 +748,16 @@ public struct SigningProposalIntentUnavailableError : DynamicSdkCore.DynamicName
   }
 }
 public struct SigningProposalWalletMismatchError : DynamicSdkCore.DynamicNamedError, Foundation.LocalizedError, Swift.Sendable {
+  public let reason: Swift.String
+  public init(reason: Swift.String)
+  public var isTransportError: Swift.Bool {
+    get
+  }
+  public var errorDescription: Swift.String? {
+    get
+  }
+}
+public struct SigningProposalNetworkMismatchError : DynamicSdkCore.DynamicNamedError, Foundation.LocalizedError, Swift.Sendable {
   public let reason: Swift.String
   public init(reason: Swift.String)
   public var isTransportError: Swift.Bool {

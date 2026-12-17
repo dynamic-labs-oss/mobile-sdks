@@ -849,6 +849,7 @@ public enum DynamicError : Swift.Error, Swift.Sendable {
   case state(reason: Swift.String)
   case storage(reason: Swift.String)
   case businessAccountIntentRequired(intent: [Swift.String : DynamicSdkCore.DynamicJsonValue])
+  case businessAccountUnsatisfiableRequirements(unsatisfiableRequirementIds: [Swift.String])
   case named(any DynamicSdkCore.DynamicNamedError)
 }
 public struct DynamicConfig : Swift.Sendable {
@@ -947,6 +948,13 @@ public protocol SolanaService : Swift.Sendable {
   func broadcastSponsoredTransaction(serializedTransaction: Swift.String, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
   func broadcastTransaction(signedTransaction: Swift.String, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
 }
+public protocol SolanaEarnChain : Swift.Sendable {
+  func availableNetworks() -> [DynamicSdkCore.SolanaNetwork]
+  func getBlockHeight(network: DynamicSdkCore.SolanaNetwork?) async throws -> Swift.Int64
+  func getTransactionStatus(signature: Swift.String, network: DynamicSdkCore.SolanaNetwork?, searchTransactionHistory: Swift.Bool) async throws -> DynamicSdkCore.SolanaReceipt?
+  func signAndSendSerializedTransaction(serializedTransaction: Swift.String, ownerAddress: Swift.String, network: DynamicSdkCore.SolanaNetwork?, sponsorshipMode: DynamicSdkCore.SolanaSponsorshipMode) async throws -> Swift.String
+  func earnSponsorshipMode(sponsored: Swift.Bool?, ownerAddress: Swift.String) async throws -> DynamicSdkCore.SolanaSponsorshipMode
+}
 public protocol StellarService : Swift.Sendable {
   func loadAccount(address: Swift.String, network: DynamicSdkCore.StellarNetwork) async throws -> DynamicSdkCore.StellarAccount
   func hasTrustline(address: Swift.String, assetCode: Swift.String, assetIssuer: Swift.String, network: DynamicSdkCore.StellarNetwork) async throws -> Swift.Bool
@@ -977,6 +985,15 @@ public protocol SolanaTransactionSponsor : Swift.Sendable {
 }
 @_Concurrency.MainActor public protocol Evm7702AuthorizationVerifier : Swift.Sendable {
   @_Concurrency.MainActor func recoverEvm7702Authorization(contractAddress: Swift.String, chainId: Swift.Int64, nonce: Swift.Int64, signature: Swift.String) async throws -> DynamicSdkCore.Evm7702RecoveredAuthorization?
+}
+@_Concurrency.MainActor public protocol EvmSigningProposalLifetimeReader : Swift.Sendable {
+  @_Concurrency.MainActor func readSigningProposalLifetime(approvedChainId: Swift.String, accountAddress: Swift.String) async throws -> Swift.String?
+}
+@_Concurrency.MainActor public protocol SolanaSigningProposalLifetimeReader : Swift.Sendable {
+  @_Concurrency.MainActor func readSigningProposalLifetime(approvedChainId: Swift.String, accountAddress: Swift.String) async throws -> Swift.String?
+}
+@_Concurrency.MainActor public protocol StellarSigningProposalLifetimeReader : Swift.Sendable {
+  @_Concurrency.MainActor func readSigningProposalLifetime(approvedChainId: Swift.String, accountAddress: Swift.String) async throws -> Swift.String?
 }
 @_Concurrency.MainActor public protocol ExportPrivateKeyCapability : Swift.Sendable {
   @_Concurrency.MainActor func exportPrivateKey(chain: Swift.String, accountAddress: Swift.String, onStateChange: ((DynamicSdkCore.ExportPrivateKeyState) -> Swift.Void)?) async throws
@@ -1397,8 +1414,8 @@ public struct BtcFeePlan : Swift.Codable, Swift.Sendable {
   public let amountInSatoshis: Swift.Int64
   public let selectedTotalValue: Swift.Int64
   public init(feeEstimates: [DynamicSdkCore.BtcFeeEstimate], desiredConfirmationTarget: Swift.Int64, numInputs: Swift.Int, amountInSatoshis: Swift.Int64, selectedTotalValue: Swift.Int64)
-  public func feeFor(numOutputs: Swift.Int64) -> Swift.Int64
-  public func feeAndChange() -> DynamicSdkCore.BtcFeeAndChange
+  public func feeFor(numOutputs: Swift.Int64, recipientOutputVSize: Swift.Int64 = 31) -> Swift.Int64
+  public func feeAndChange(recipientOutputVSize: Swift.Int64 = 31) -> DynamicSdkCore.BtcFeeAndChange
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }

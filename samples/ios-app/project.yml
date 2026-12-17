@@ -6,7 +6,7 @@ options:
     iOS: "15.0"
 packages:
   DynamicSDK:
-    path: ../..
+    path: ../../../..
 targets:
   DynamicDemo:
     type: application
@@ -25,6 +25,8 @@ targets:
         product: DynamicSdkPolicyEngine
       - package: DynamicSDK
         product: DynamicSdkEarn
+      - package: DynamicSDK
+        product: DynamicSdkEarnSolana
       - package: DynamicSDK
         product: DynamicSdkEvm
       - package: DynamicSDK

@@ -21,7 +21,7 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor func upsertAccountPolicyRule(businessAccountId: Swift.String, rule: DynamicSdkWaas.WaasPolicyRule) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
   @_Concurrency.MainActor func removeAccountPolicyRule(businessAccountId: Swift.String, ruleId: Swift.String) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
   @_Concurrency.MainActor func batchAccountPolicyRules(businessAccountId: Swift.String, operations: [DynamicSdkPolicyEngine.PolicyLayerRuleOperation]) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
-  @_Concurrency.MainActor func updateAccountPolicyLayer(businessAccountId: Swift.String, request: DynamicSdkPolicyEngine.BusinessAccountPolicyLayerEdit, layer: DynamicSdkWaas.WaasPolicyLayerResponse?, proposalId: Swift.String?, autoExecute: Swift.Bool?, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent?) async throws -> DynamicSdkPolicyEngine.BusinessAccountPolicyLayerUpdateResult
+  @_Concurrency.MainActor func updateAccountPolicyLayer(businessAccountId: Swift.String, request: DynamicSdkPolicyEngine.BusinessAccountPolicyLayerEdit, layer: DynamicSdkWaas.WaasPolicyLayerResponse?, proposalId: Swift.String?, autoExecute: Swift.Bool?, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent?, acceptUnsatisfiableRequirementIds: [Swift.String]?) async throws -> DynamicSdkPolicyEngine.BusinessAccountPolicyLayerUpdateResult
   @_Concurrency.MainActor func getWalletPolicyLayer(chain: Swift.String, accountAddress: Swift.String) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
   @_Concurrency.MainActor func upsertWalletPolicyRule(chain: Swift.String, accountAddress: Swift.String, rule: DynamicSdkWaas.WaasPolicyRule) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
   @_Concurrency.MainActor func removeWalletPolicyRule(chain: Swift.String, accountAddress: Swift.String, ruleId: Swift.String) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
@@ -40,7 +40,7 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor final public func upsertAccountPolicyRule(businessAccountId: Swift.String, rule: DynamicSdkWaas.WaasPolicyRule) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
   @_Concurrency.MainActor final public func removeAccountPolicyRule(businessAccountId: Swift.String, ruleId: Swift.String) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
   @_Concurrency.MainActor final public func batchAccountPolicyRules(businessAccountId: Swift.String, operations: [DynamicSdkPolicyEngine.PolicyLayerRuleOperation]) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
-  @_Concurrency.MainActor final public func updateAccountPolicyLayer(businessAccountId: Swift.String, request: DynamicSdkPolicyEngine.BusinessAccountPolicyLayerEdit, layer: DynamicSdkWaas.WaasPolicyLayerResponse? = nil, proposalId: Swift.String? = nil, autoExecute: Swift.Bool? = nil, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent? = nil) async throws -> DynamicSdkPolicyEngine.BusinessAccountPolicyLayerUpdateResult
+  @_Concurrency.MainActor final public func updateAccountPolicyLayer(businessAccountId: Swift.String, request: DynamicSdkPolicyEngine.BusinessAccountPolicyLayerEdit, layer: DynamicSdkWaas.WaasPolicyLayerResponse? = nil, proposalId: Swift.String? = nil, autoExecute: Swift.Bool? = nil, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent? = nil, acceptUnsatisfiableRequirementIds: [Swift.String]? = nil) async throws -> DynamicSdkPolicyEngine.BusinessAccountPolicyLayerUpdateResult
   @_Concurrency.MainActor final public func getWalletPolicyLayer(chain: Swift.String, accountAddress: Swift.String) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
   @_Concurrency.MainActor final public func upsertWalletPolicyRule(chain: Swift.String, accountAddress: Swift.String, rule: DynamicSdkWaas.WaasPolicyRule) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
   @_Concurrency.MainActor final public func removeWalletPolicyRule(chain: Swift.String, accountAddress: Swift.String, ruleId: Swift.String) async throws -> DynamicSdkWaas.WaasPolicyLayerResponse
@@ -141,7 +141,8 @@ public struct BusinessAccountPolicyLayerActionRequired : Swift.Codable, Swift.Se
   public let intent: [Swift.String : DynamicSdkCore.DynamicJsonValue]
   public let proposalId: Swift.String
   public let approvalRequirements: [DynamicSdkWaas.BusinessAccountApprovalRequirement]
-  public init(reason: Swift.String, intent: [Swift.String : DynamicSdkCore.DynamicJsonValue], proposalId: Swift.String, approvalRequirements: [DynamicSdkWaas.BusinessAccountApprovalRequirement])
+  public let unsatisfiable: Swift.Bool?
+  public init(reason: Swift.String, intent: [Swift.String : DynamicSdkCore.DynamicJsonValue], proposalId: Swift.String, approvalRequirements: [DynamicSdkWaas.BusinessAccountApprovalRequirement], unsatisfiable: Swift.Bool? = nil)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
