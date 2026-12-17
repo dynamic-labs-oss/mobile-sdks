@@ -175,6 +175,11 @@ struct WalletDetailsView: View {
             .buttonStyle(AppOutlinedButtonStyle())
             .frame(maxWidth: .infinity)
         }
+        if wallet.chain == "EVM" || wallet.chain == "SOL" {
+            Button("Earn") { store.screen = .earn(wallet: wallet) }
+                .buttonStyle(AppOutlinedButtonStyle())
+                .frame(maxWidth: .infinity)
+        }
     }
 }
 

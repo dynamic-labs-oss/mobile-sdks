@@ -1,0 +1,6 @@
+<Project>
+  <!-- Inherits the .NET pins (MauiVersion, lock-file restore, packed README) — MSBuild resolves
+       Directory.Build.props by walking up from the project dir, so this import stands in
+       for a root-level file. -->
+  <Import Project="../../sdks/dotnet/Directory.Build.props" />
+</Project>
