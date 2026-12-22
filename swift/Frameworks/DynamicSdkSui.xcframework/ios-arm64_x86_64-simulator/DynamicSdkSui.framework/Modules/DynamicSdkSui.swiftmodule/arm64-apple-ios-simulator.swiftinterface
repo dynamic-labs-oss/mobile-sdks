@@ -37,6 +37,7 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor final public func useSuiWithService(_ suiService: any DynamicSdkSui.SuiService, networks: [DynamicSdkCore.SuiNetwork]) -> DynamicSdkCore.DynamicClient
 }
 @_Concurrency.MainActor public protocol SuiClient {
+  @_Concurrency.MainActor func getActiveNetworkId() throws -> Swift.String
   @_Concurrency.MainActor func configureNetworks(networks: [DynamicSdkCore.SuiNetwork]) throws
   @_Concurrency.MainActor func buildUnsignedTransaction(request: DynamicSdkCore.SuiTxRequest, network: DynamicSdkCore.SuiNetwork?) async throws -> Swift.String
   @_Concurrency.MainActor func availableNetworks() throws -> [DynamicSdkCore.SuiNetwork]
@@ -46,9 +47,10 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor func sendTransaction(request: DynamicSdkCore.SuiTxRequest, network: DynamicSdkCore.SuiNetwork?) async throws -> Swift.String
   @_Concurrency.MainActor func signMessage(from: Swift.String, message: Swift.String) async throws -> Swift.String
 }
-@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class SuiClientImpl : DynamicSdkSui.SuiClient, DynamicSdkCore.DynamicExtension {
+@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class SuiClientImpl : DynamicSdkSui.SuiClient, DynamicSdkCore.DynamicExtension, DynamicSdkCore.SuiActiveNetworkReader {
   @_Concurrency.MainActor final public let name: Swift.String
   @_Concurrency.MainActor final public func install(client: DynamicSdkCore.DynamicClient)
+  @_Concurrency.MainActor final public func getActiveNetworkId() throws -> Swift.String
   @_Concurrency.MainActor final public func configureNetworks(networks: [DynamicSdkCore.SuiNetwork]) throws
   @_Concurrency.MainActor final public func buildUnsignedTransaction(request: DynamicSdkCore.SuiTxRequest, network: DynamicSdkCore.SuiNetwork? = nil) async throws -> Swift.String
   @_Concurrency.MainActor final public func availableNetworks() throws -> [DynamicSdkCore.SuiNetwork]
