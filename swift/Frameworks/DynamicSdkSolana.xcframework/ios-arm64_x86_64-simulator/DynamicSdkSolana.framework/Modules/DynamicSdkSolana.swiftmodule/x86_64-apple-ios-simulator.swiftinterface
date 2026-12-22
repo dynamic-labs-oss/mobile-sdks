@@ -27,11 +27,12 @@ final public class NativeSolanaService : DynamicSdkCore.SolanaService {
   final public func broadcastTransaction(signedTransaction: Swift.String, network: DynamicSdkCore.SolanaNetwork) async throws -> Swift.String
   @objc deinit
 }
-@_Concurrency.MainActor final public class SolanaExtension : DynamicSdkCore.DynamicExtension, DynamicSdkCore.SolanaSigningProposalLifetimeReader, DynamicSdkCore.SolanaEarnChain {
+@_Concurrency.MainActor final public class SolanaExtension : DynamicSdkCore.DynamicExtension, DynamicSdkCore.SolanaSigningProposalLifetimeReader, DynamicSdkCore.SolanaActiveNetworkReader, DynamicSdkCore.SolanaEarnChain {
   @_Concurrency.MainActor public init(client: DynamicSdkCore.DynamicClient, networks: [DynamicSdkCore.SolanaNetwork], service: any DynamicSdkCore.SolanaService = NativeSolanaService())
   @_Concurrency.MainActor final public let name: Swift.String
   @_Concurrency.MainActor final public func install(client: DynamicSdkCore.DynamicClient)
   @_Concurrency.MainActor final public func availableNetworks() -> [DynamicSdkCore.SolanaNetwork]
+  @_Concurrency.MainActor final public func getActiveNetworkId() throws -> Swift.String
   @_Concurrency.MainActor final public func readSigningProposalLifetime(approvedChainId: Swift.String, accountAddress: Swift.String) async throws -> Swift.String?
   @_Concurrency.MainActor final public func getBalance(address: Swift.String, network: DynamicSdkCore.SolanaNetwork? = nil) async throws -> Swift.String
   @_Concurrency.MainActor final public func getTokenBalance(address: Swift.String, mint: Swift.String, network: DynamicSdkCore.SolanaNetwork? = nil) async throws -> Swift.String
