@@ -1,0 +1,90 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-legacy-wallet-upgrade",
+    "version": "2.0.0-beta.8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-legacy-wallet-upgrade-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-legacy-wallet-upgrade-2.0.0-beta.8.aar",
+          "size": 10454,
+          "sha512": "ee1bfc2cdca643ca36c205edc0c553a03dbbd298d2241ae41313b1be0efc1272e1d17663d7c779cdad5dc49759f1ee2abf21be5c1455f0223095b38d19f94c2c",
+          "sha256": "74911d5f3ec9b6428ec923d301e72148721175371c0bf538a7ac51cb6c26b328",
+          "sha1": "f24fe4a0a33d0e32cc13a61db2616da32eee3647",
+          "md5": "bf7aa22a1050ebd6c1847d9a54d1b011"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-legacy-wallet-upgrade-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-legacy-wallet-upgrade-2.0.0-beta.8.aar",
+          "size": 10454,
+          "sha512": "ee1bfc2cdca643ca36c205edc0c553a03dbbd298d2241ae41313b1be0efc1272e1d17663d7c779cdad5dc49759f1ee2abf21be5c1455f0223095b38d19f94c2c",
+          "sha256": "74911d5f3ec9b6428ec923d301e72148721175371c0bf538a7ac51cb6c26b328",
+          "sha1": "f24fe4a0a33d0e32cc13a61db2616da32eee3647",
+          "md5": "bf7aa22a1050ebd6c1847d9a54d1b011"
+        }
+      ]
+    }
+  ]
+}

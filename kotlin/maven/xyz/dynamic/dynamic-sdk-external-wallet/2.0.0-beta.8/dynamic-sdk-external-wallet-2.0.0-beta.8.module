@@ -1,0 +1,125 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-external-wallet",
+    "version": "2.0.0-beta.8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "com.reown",
+          "module": "sign",
+          "version": {
+            "requires": "1.4.1"
+          }
+        },
+        {
+          "group": "com.reown",
+          "module": "android-core",
+          "version": {
+            "requires": "1.4.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-external-wallet-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-external-wallet-2.0.0-beta.8.aar",
+          "size": 213633,
+          "sha512": "337a94dfd5b2e78437cebd87a098fa10b4eacac455d7a283a1d2db0a3aade9b2b4c6c996833046720635067b7e2c77de9f4b6641ddb9719f9e78385e394f4563",
+          "sha256": "e08e488c80e4d374037fb21b3da1de3c45371e9abc68f168bbc3385518ee08a6",
+          "sha1": "c7da8c3835dd1963101cddd5c41743789a096cda",
+          "md5": "45da6b75dd571582ca4c34faa4e09d55"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.web3j",
+          "module": "crypto",
+          "version": {
+            "requires": "4.9.8-hotfix"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "com.reown",
+          "module": "sign",
+          "version": {
+            "requires": "1.4.1"
+          }
+        },
+        {
+          "group": "com.reown",
+          "module": "android-core",
+          "version": {
+            "requires": "1.4.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-external-wallet-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-external-wallet-2.0.0-beta.8.aar",
+          "size": 213633,
+          "sha512": "337a94dfd5b2e78437cebd87a098fa10b4eacac455d7a283a1d2db0a3aade9b2b4c6c996833046720635067b7e2c77de9f4b6641ddb9719f9e78385e394f4563",
+          "sha256": "e08e488c80e4d374037fb21b3da1de3c45371e9abc68f168bbc3385518ee08a6",
+          "sha1": "c7da8c3835dd1963101cddd5c41743789a096cda",
+          "md5": "45da6b75dd571582ca4c34faa4e09d55"
+        }
+      ]
+    }
+  ]
+}

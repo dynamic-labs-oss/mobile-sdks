@@ -1,0 +1,132 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-sui",
+    "version": "2.0.0-beta.8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-sui-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-sui-2.0.0-beta.8.aar",
+          "size": 1589780,
+          "sha512": "2b10a7f06e7995f108103af01beaba7c6742bb82e144de5b5f49c6b72d0afd98a42c6fb043dd70ffb7360026f43514dc3ccfd547e57c62747137faba107207c4",
+          "sha256": "5c9ef613cb21ca832123046474a4cf9ec1ac4fd8305f6b380d70c91489209332",
+          "sha1": "ec2ed15599686b2f93a69a15dae7b55edd7afbcf",
+          "md5": "9061cb872f4d72d3db2ca953e2f07c8e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.protobuf",
+          "module": "protobuf-javalite",
+          "version": {
+            "requires": "4.35.1"
+          }
+        },
+        {
+          "group": "io.grpc",
+          "module": "grpc-okhttp",
+          "version": {
+            "requires": "1.76.0"
+          }
+        },
+        {
+          "group": "io.grpc",
+          "module": "grpc-protobuf-lite",
+          "version": {
+            "requires": "1.76.0"
+          }
+        },
+        {
+          "group": "io.grpc",
+          "module": "grpc-stub",
+          "version": {
+            "requires": "1.76.0"
+          }
+        },
+        {
+          "group": "io.grpc",
+          "module": "grpc-kotlin-stub",
+          "version": {
+            "requires": "1.4.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-sui-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-sui-2.0.0-beta.8.aar",
+          "size": 1589780,
+          "sha512": "2b10a7f06e7995f108103af01beaba7c6742bb82e144de5b5f49c6b72d0afd98a42c6fb043dd70ffb7360026f43514dc3ccfd547e57c62747137faba107207c4",
+          "sha256": "5c9ef613cb21ca832123046474a4cf9ec1ac4fd8305f6b380d70c91489209332",
+          "sha1": "ec2ed15599686b2f93a69a15dae7b55edd7afbcf",
+          "md5": "9061cb872f4d72d3db2ca953e2f07c8e"
+        }
+      ]
+    }
+  ]
+}

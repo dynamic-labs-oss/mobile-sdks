@@ -1,0 +1,104 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-stellar",
+    "version": "2.0.0-beta.8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "network.lightsail",
+          "module": "stellar-sdk",
+          "version": {
+            "requires": "4.0.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-stellar-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-stellar-2.0.0-beta.8.aar",
+          "size": 23462,
+          "sha512": "d501fd2bd7cb4566531688d3a542f26abe7f8ada1a26466f3024e687911845bfa0433f42a677795e3b383c66b00948cd35c3bf289c45adb0a3f150435e4ce827",
+          "sha256": "4cafb3cd2ba55c51fe7fafb4d8f9a80dd6acc4b78dea214c9daf391bb08e4dcd",
+          "sha1": "99b01c442e68644060d9276eb18142508d7fb5a1",
+          "md5": "01b56525deebd4e3de292000a283705b"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "network.lightsail",
+          "module": "stellar-sdk",
+          "version": {
+            "requires": "4.0.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-stellar-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-stellar-2.0.0-beta.8.aar",
+          "size": 23462,
+          "sha512": "d501fd2bd7cb4566531688d3a542f26abe7f8ada1a26466f3024e687911845bfa0433f42a677795e3b383c66b00948cd35c3bf289c45adb0a3f150435e4ce827",
+          "sha256": "4cafb3cd2ba55c51fe7fafb4d8f9a80dd6acc4b78dea214c9daf391bb08e4dcd",
+          "sha1": "99b01c442e68644060d9276eb18142508d7fb5a1",
+          "md5": "01b56525deebd4e3de292000a283705b"
+        }
+      ]
+    }
+  ]
+}

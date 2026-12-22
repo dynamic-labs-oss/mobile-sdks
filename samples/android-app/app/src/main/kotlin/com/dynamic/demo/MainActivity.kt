@@ -42,6 +42,7 @@ import com.dynamic.demo.screens.SignView
 import com.dynamic.demo.screens.SplashView
 import com.dynamic.demo.screens.StepUpScreenView
 import com.dynamic.demo.screens.EarnView
+import com.dynamic.demo.screens.VerifyOwnershipView
 import com.dynamic.demo.screens.WalletDetailsView
 import com.dynamic.demo.screens.WalletPasswordView
 import com.dynamic.sdk.DynamicException
@@ -98,6 +99,7 @@ private sealed interface Screen {
     data class WalletDetails(val user: SdkUser, val wallet: Wallet) : Screen
     data class Sign(val user: SdkUser, val wallet: Wallet) : Screen
     data class SignTypedData(val user: SdkUser, val wallet: Wallet) : Screen
+    data class VerifyOwnership(val user: SdkUser, val wallet: Wallet) : Screen
     data class Send(val user: SdkUser, val wallet: Wallet) : Screen
     data class Earn(val user: SdkUser, val wallet: Wallet) : Screen
     data class ExportKey(val user: SdkUser, val wallet: Wallet) : Screen
@@ -259,6 +261,7 @@ private fun App() {
                     onBack = { screen = Screen.Home(current.user) },
                     onSign = { screen = Screen.Sign(current.user, current.wallet) },
                     onSignTypedData = { screen = Screen.SignTypedData(current.user, current.wallet) },
+                    onVerifyOwnership = { screen = Screen.VerifyOwnership(current.user, current.wallet) },
                     onSend = { screen = Screen.Send(current.user, current.wallet) },
                     onEarn = { screen = Screen.Earn(current.user, current.wallet) },
                     onExportKey = { screen = Screen.ExportKey(current.user, current.wallet) },
@@ -272,6 +275,12 @@ private fun App() {
                     // Details — back to Home either way, same as before this
                     // pass (no navigation stack; Home always has this wallet).
                     onBack = { screen = Screen.Home(current.user) },
+                )
+
+                is Screen.VerifyOwnership -> VerifyOwnershipView(
+                    wallet = current.wallet,
+                    snackbar = snackbar,
+                    onBack = { screen = Screen.WalletDetails(current.user, current.wallet) },
                 )
 
                 is Screen.SignTypedData -> SignTypedDataView(

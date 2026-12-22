@@ -1,0 +1,104 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-earn",
+    "version": "2.0.0-beta.8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-evm",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-earn-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-earn-2.0.0-beta.8.aar",
+          "size": 187364,
+          "sha512": "1a1b318bf71dd0e0d0a96aacf4a1a1ebcb5f23d64afea3a48bf7776c97d04705f963b7518bae66f95653a55661007dfcb3d984163858915d1ffd88cc151354f0",
+          "sha256": "8aec00006d0aee13b4e31218981611d61a93cec43f106d3c3522b3a0cc64d08c",
+          "sha1": "aa0542c04ae97a59539712ebca0be5d5634c9a42",
+          "md5": "001702f11337b0acecad8b0993b36cfd"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-evm",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-earn-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-earn-2.0.0-beta.8.aar",
+          "size": 187364,
+          "sha512": "1a1b318bf71dd0e0d0a96aacf4a1a1ebcb5f23d64afea3a48bf7776c97d04705f963b7518bae66f95653a55661007dfcb3d984163858915d1ffd88cc151354f0",
+          "sha256": "8aec00006d0aee13b4e31218981611d61a93cec43f106d3c3522b3a0cc64d08c",
+          "sha1": "aa0542c04ae97a59539712ebca0be5d5634c9a42",
+          "md5": "001702f11337b0acecad8b0993b36cfd"
+        }
+      ]
+    }
+  ]
+}
