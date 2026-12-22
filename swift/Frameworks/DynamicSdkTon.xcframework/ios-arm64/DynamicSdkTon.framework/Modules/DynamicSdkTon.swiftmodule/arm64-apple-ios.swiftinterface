@@ -28,22 +28,26 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor final public func useTonWithService(_ tonService: any DynamicSdkTon.TonService, networks: [DynamicSdkCore.TonNetwork]) -> DynamicSdkCore.DynamicClient
 }
 @_Concurrency.MainActor public protocol TonClient {
+  @_Concurrency.MainActor func getActiveNetworkId() throws -> Swift.String
   @_Concurrency.MainActor func configureNetworks(networks: [DynamicSdkCore.TonNetwork]) throws
   @_Concurrency.MainActor func availableNetworks() throws -> [DynamicSdkCore.TonNetwork]
   @_Concurrency.MainActor func getBalance(address: Swift.String, network: DynamicSdkCore.TonNetwork?) async throws -> Swift.String
   @_Concurrency.MainActor func sendTransaction(request: DynamicSdkCore.TonTransactionRequest, network: DynamicSdkCore.TonNetwork?) async throws -> DynamicSdkCore.TonSendTransactionResponse
   @_Concurrency.MainActor func sendTon(from: Swift.String, transfer: DynamicSdkCore.TonNativeTransfer, timeoutSeconds: Swift.Int, network: DynamicSdkCore.TonNetwork?) async throws -> DynamicSdkCore.TonSendTransactionResponse
   @_Concurrency.MainActor func sendJetton(from: Swift.String, transfer: DynamicSdkCore.TonJettonTransfer, timeoutSeconds: Swift.Int, network: DynamicSdkCore.TonNetwork?) async throws -> DynamicSdkCore.TonSendTransactionResponse
+  @_Concurrency.MainActor func signMessage(from: Swift.String, message: Swift.String) async throws -> Swift.String
 }
-@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class TonClientImpl : DynamicSdkTon.TonClient, DynamicSdkCore.DynamicExtension {
+@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class TonClientImpl : DynamicSdkTon.TonClient, DynamicSdkCore.DynamicExtension, DynamicSdkCore.TonActiveNetworkReader {
   @_Concurrency.MainActor final public let name: Swift.String
   @_Concurrency.MainActor final public func install(client: DynamicSdkCore.DynamicClient)
+  @_Concurrency.MainActor final public func getActiveNetworkId() throws -> Swift.String
   @_Concurrency.MainActor final public func configureNetworks(networks: [DynamicSdkCore.TonNetwork]) throws
   @_Concurrency.MainActor final public func availableNetworks() throws -> [DynamicSdkCore.TonNetwork]
   @_Concurrency.MainActor final public func getBalance(address: Swift.String, network: DynamicSdkCore.TonNetwork? = nil) async throws -> Swift.String
   @_Concurrency.MainActor final public func sendTransaction(request: DynamicSdkCore.TonTransactionRequest, network: DynamicSdkCore.TonNetwork? = nil) async throws -> DynamicSdkCore.TonSendTransactionResponse
   @_Concurrency.MainActor final public func sendTon(from: Swift.String, transfer: DynamicSdkCore.TonNativeTransfer, timeoutSeconds: Swift.Int = 60, network: DynamicSdkCore.TonNetwork? = nil) async throws -> DynamicSdkCore.TonSendTransactionResponse
   @_Concurrency.MainActor final public func sendJetton(from: Swift.String, transfer: DynamicSdkCore.TonJettonTransfer, timeoutSeconds: Swift.Int = 60, network: DynamicSdkCore.TonNetwork? = nil) async throws -> DynamicSdkCore.TonSendTransactionResponse
+  @_Concurrency.MainActor final public func signMessage(from: Swift.String, message: Swift.String) async throws -> Swift.String
   @objc deinit
 }
 @_Concurrency.MainActor final public class TonExtension : DynamicSdkCore.DynamicExtension {

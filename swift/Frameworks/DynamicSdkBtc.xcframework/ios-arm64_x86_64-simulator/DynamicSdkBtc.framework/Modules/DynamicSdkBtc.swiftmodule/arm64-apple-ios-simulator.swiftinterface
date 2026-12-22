@@ -39,6 +39,7 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor final public func useBtcWithService(_ btcService: any DynamicSdkBtc.BtcService, networks: [DynamicSdkCore.BtcNetwork]) -> DynamicSdkCore.DynamicClient
 }
 @_Concurrency.MainActor public protocol BtcClient {
+  @_Concurrency.MainActor func getActiveNetworkId() throws -> Swift.String
   @_Concurrency.MainActor func configureNetworks(networks: [DynamicSdkCore.BtcNetwork]) throws
   @_Concurrency.MainActor func publicKeyForAddress(address: Swift.String) throws -> Swift.String
   @_Concurrency.MainActor func buildPsbt(fromAddress: Swift.String, recipientAddress: Swift.String, amountInSatoshis: Swift.Int64, priority: DynamicSdkCore.BtcFeePriority?, network: DynamicSdkCore.BtcNetwork?) async throws -> Swift.String
@@ -49,9 +50,10 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor func getFeeEstimates(network: DynamicSdkCore.BtcNetwork?) async throws -> [DynamicSdkCore.BtcFeeEstimate]
   @_Concurrency.MainActor func broadcastTransaction(signedTransactionHex: Swift.String, network: DynamicSdkCore.BtcNetwork?) async throws -> Swift.String
 }
-@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class BtcClientImpl : DynamicSdkBtc.BtcClient, DynamicSdkCore.DynamicExtension {
+@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class BtcClientImpl : DynamicSdkBtc.BtcClient, DynamicSdkCore.DynamicExtension, DynamicSdkCore.BtcActiveNetworkReader {
   @_Concurrency.MainActor final public let name: Swift.String
   @_Concurrency.MainActor final public func install(client: DynamicSdkCore.DynamicClient)
+  @_Concurrency.MainActor final public func getActiveNetworkId() throws -> Swift.String
   @_Concurrency.MainActor final public func configureNetworks(networks: [DynamicSdkCore.BtcNetwork]) throws
   @_Concurrency.MainActor final public func publicKeyForAddress(address: Swift.String) throws -> Swift.String
   @_Concurrency.MainActor final public func buildPsbt(fromAddress: Swift.String, recipientAddress: Swift.String, amountInSatoshis: Swift.Int64, priority: DynamicSdkCore.BtcFeePriority? = nil, network: DynamicSdkCore.BtcNetwork? = nil) async throws -> Swift.String

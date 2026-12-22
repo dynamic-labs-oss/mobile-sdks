@@ -1,0 +1,104 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-ton",
+    "version": "2.0.0-beta.8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-ton-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-ton-2.0.0-beta.8.aar",
+          "size": 68584,
+          "sha512": "393eeafa18132142bb2203618d6c67c26e9546d3a2142aa5cc5bbd3820bbc2846cc29123b3c178b648dc22b7a6bd04b4575f3cccdc9d5b689bf6cace354048c5",
+          "sha256": "ec923fb1a3ec1f69edcf6cdd25656761ff606463e13a6e935e0eb527031d8765",
+          "sha1": "5f52d554ae81f8e014d8e9085caba9b2d670c9d7",
+          "md5": "dd42abec6d2707b32a95d20989f2481d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.ton",
+          "module": "ton-kotlin-block-tlb",
+          "version": {
+            "requires": "0.4.3"
+          }
+        },
+        {
+          "group": "org.ton",
+          "module": "ton-kotlin-tvm",
+          "version": {
+            "requires": "0.4.3"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-ton-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-ton-2.0.0-beta.8.aar",
+          "size": 68584,
+          "sha512": "393eeafa18132142bb2203618d6c67c26e9546d3a2142aa5cc5bbd3820bbc2846cc29123b3c178b648dc22b7a6bd04b4575f3cccdc9d5b689bf6cace354048c5",
+          "sha256": "ec923fb1a3ec1f69edcf6cdd25656761ff606463e13a6e935e0eb527031d8765",
+          "sha1": "5f52d554ae81f8e014d8e9085caba9b2d670c9d7",
+          "md5": "dd42abec6d2707b32a95d20989f2481d"
+        }
+      ]
+    }
+  ]
+}

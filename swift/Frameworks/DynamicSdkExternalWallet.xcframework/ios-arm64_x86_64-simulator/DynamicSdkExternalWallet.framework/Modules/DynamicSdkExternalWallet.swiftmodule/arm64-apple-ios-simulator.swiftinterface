@@ -59,7 +59,7 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor func transferWalletAccount(address: Swift.String) async throws -> DynamicSdkCore.SdkUser
   @_Concurrency.MainActor func removeWalletAccount(chain: Swift.String, accountAddress: Swift.String) async throws
 }
-@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class ExternalWalletClientImpl : DynamicSdkExternalWallet.ExternalWalletClient, DynamicSdkCore.DynamicExtension, DynamicSdkCore.ExternalWalletSigner {
+@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class ExternalWalletClientImpl : DynamicSdkExternalWallet.ExternalWalletClient, DynamicSdkCore.DynamicExtension, DynamicSdkCore.ExternalWalletSigner, DynamicSdkCore.ActiveNetworkReader {
   @_Concurrency.MainActor final public let name: Swift.String
   @_Concurrency.MainActor final public func install(client: DynamicSdkCore.DynamicClient)
   @_Concurrency.MainActor final public func listExternalWallets() async throws -> [DynamicSdkExternalWallet.ExternalWalletOption]

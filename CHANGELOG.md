@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0-beta.8
+
+### Features
+
+- **mobile-sdks:** add wallet ownership verification ([#4537](https://github.com/dynamic-labs/dynamic-js-sdk/pull/4537))
+- **ton:** add signMessage to the native mobile SDKs ([#4565](https://github.com/dynamic-labs/dynamic-js-sdk/pull/4565))
+- **business-accounts:** request ownership repair from the mobile SDKs ([#4586](https://github.com/dynamic-labs/dynamic-js-sdk/pull/4586))
+- **mobile-sdks:** add getActiveNetworkId for wallets ([#4588](https://github.com/dynamic-labs/dynamic-js-sdk/pull/4588))
+
+### Fixes
+
+- **mobile-sdks:** isolate the chain network readers to the main actor ([#4603](https://github.com/dynamic-labs/dynamic-js-sdk/pull/4603))
+
+
 ## 2.0.0-beta.7
 
 ### Features

@@ -1,0 +1,104 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-business-account",
+    "version": "2.0.0-beta.8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-waas",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-business-account-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-business-account-2.0.0-beta.8.aar",
+          "size": 297200,
+          "sha512": "8811445748031f2c80cf93c1f9dbe7b73cc7c80f9a272f1b5d7e2ebe8a4aae19c10037c91992f148ba835dd692dda5812c8c103c21c02c7b1dba3d65332a1d1d",
+          "sha256": "17e329de6ed8aa4ec86a166ff8c9d78405ead6fc85f7a9ce5be8df62c6301b1a",
+          "sha1": "e3f6b6d84011ca61cd8d7aebc34ab0544a906c7f",
+          "md5": "233de820d0201a00d0b4de3e532a5e67"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-waas",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-business-account-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-business-account-2.0.0-beta.8.aar",
+          "size": 297200,
+          "sha512": "8811445748031f2c80cf93c1f9dbe7b73cc7c80f9a272f1b5d7e2ebe8a4aae19c10037c91992f148ba835dd692dda5812c8c103c21c02c7b1dba3d65332a1d1d",
+          "sha256": "17e329de6ed8aa4ec86a166ff8c9d78405ead6fc85f7a9ce5be8df62c6301b1a",
+          "sha1": "e3f6b6d84011ca61cd8d7aebc34ab0544a906c7f",
+          "md5": "233de820d0201a00d0b4de3e532a5e67"
+        }
+      ]
+    }
+  ]
+}

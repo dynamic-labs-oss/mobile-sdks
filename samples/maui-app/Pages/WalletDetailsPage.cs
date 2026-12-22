@@ -43,6 +43,9 @@ public class WalletDetailsPage : ContentPage
         var sign = new Button { Text = "Sign message" };
         sign.Clicked += async (_, _) => await Navigation.PushAsync(new SignMessagePage(client, wallet));
 
+        var verifyOwnership = new Button { Text = "Verify ownership" };
+        verifyOwnership.Clicked += async (_, _) => await Navigation.PushAsync(new VerifyOwnershipPage(client, wallet));
+
         var password = new Button { Text = "Wallet password" };
         password.Clicked += async (_, _) => await Navigation.PushAsync(new WalletPasswordPage(client, wallet));
 
@@ -87,6 +90,7 @@ public class WalletDetailsPage : ContentPage
 
         children.Add(copy);
         children.Add(sign);
+        children.Add(verifyOwnership);
 
         // Per-chain extra actions (CAPABILITIES.md's Sui/BTC coverage item).
         switch (wallet.Chain)

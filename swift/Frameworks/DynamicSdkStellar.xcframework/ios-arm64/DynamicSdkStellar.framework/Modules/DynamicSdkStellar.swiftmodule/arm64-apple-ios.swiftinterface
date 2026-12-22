@@ -8,12 +8,13 @@ import Swift
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
-@_Concurrency.MainActor final public class StellarExtension : DynamicSdkCore.DynamicExtension, DynamicSdkCore.StellarSigningProposalLifetimeReader {
+@_Concurrency.MainActor final public class StellarExtension : DynamicSdkCore.DynamicExtension, DynamicSdkCore.StellarSigningProposalLifetimeReader, DynamicSdkCore.StellarActiveNetworkReader {
   @_Concurrency.MainActor public init(client: DynamicSdkCore.DynamicClient, networks: [DynamicSdkCore.StellarNetwork], service: any DynamicSdkCore.StellarService = StellarSdkStellarService())
   @_Concurrency.MainActor final public let name: Swift.String
   @_Concurrency.MainActor final public func install(client: DynamicSdkCore.DynamicClient)
   @_Concurrency.MainActor final public func availableNetworks() -> [DynamicSdkCore.StellarNetwork]
   @_Concurrency.MainActor final public func loadAccount(address: Swift.String, network: DynamicSdkCore.StellarNetwork? = nil) async throws -> DynamicSdkCore.StellarAccount
+  @_Concurrency.MainActor final public func getActiveNetworkId() throws -> Swift.String
   @_Concurrency.MainActor final public func readSigningProposalLifetime(approvedChainId: Swift.String, accountAddress: Swift.String) async throws -> Swift.String?
   @_Concurrency.MainActor final public func sendPayment(request: DynamicSdkCore.StellarPaymentRequest, network: DynamicSdkCore.StellarNetwork? = nil) async throws -> Swift.String
   @objc deinit

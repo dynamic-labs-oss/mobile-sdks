@@ -1,0 +1,118 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "xyz.dynamic",
+    "module": "dynamic-sdk-earn-solana",
+    "version": "2.0.0-beta.8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-earn",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-solana",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-earn-solana-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-earn-solana-2.0.0-beta.8.aar",
+          "size": 18808,
+          "sha512": "e1d1270f5ebc7a3264d86903f264e4f45e0f17720d9cf6de5010439e7e4adf3a18ac7ae73c762b7def8ce4492bca0d872ccbe0a1dbc3b9394dbffe5ae5e7b0a5",
+          "sha256": "2708b3ecd366b838ffbf533d88b61d2eb7b0b180a79bd6fd401287bf18e043bb",
+          "sha1": "d35bc7c048519d2d9d8019e41e53d676179b3128",
+          "md5": "2a95859d395ac81952f16d43a0a70081"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-earn",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "xyz.dynamic",
+          "module": "dynamic-sdk-solana",
+          "version": {
+            "requires": "2.0.0-beta.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "dynamic-sdk-earn-solana-2.0.0-beta.8.aar",
+          "url": "dynamic-sdk-earn-solana-2.0.0-beta.8.aar",
+          "size": 18808,
+          "sha512": "e1d1270f5ebc7a3264d86903f264e4f45e0f17720d9cf6de5010439e7e4adf3a18ac7ae73c762b7def8ce4492bca0d872ccbe0a1dbc3b9394dbffe5ae5e7b0a5",
+          "sha256": "2708b3ecd366b838ffbf533d88b61d2eb7b0b180a79bd6fd401287bf18e043bb",
+          "sha1": "d35bc7c048519d2d9d8019e41e53d676179b3128",
+          "md5": "2a95859d395ac81952f16d43a0a70081"
+        }
+      ]
+    }
+  ]
+}
