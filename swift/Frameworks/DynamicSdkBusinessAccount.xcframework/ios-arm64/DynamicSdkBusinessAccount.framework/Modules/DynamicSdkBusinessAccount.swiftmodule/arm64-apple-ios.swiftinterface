@@ -23,6 +23,7 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor func updateBusinessAccountMemberRole(businessAccountId: Swift.String, userId: Swift.String, role: Swift.String, autoExecute: Swift.Bool?, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent?) async throws -> DynamicSdkBusinessAccount.BusinessAccountMemberResult
   @_Concurrency.MainActor func removeBusinessAccountMember(businessAccountId: Swift.String, userId: Swift.String, autoExecute: Swift.Bool?, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent?) async throws -> DynamicSdkBusinessAccount.BusinessAccountMemberResult
   @_Concurrency.MainActor func transferBusinessAccountOwnership(businessAccountId: Swift.String, newOwnerUserId: Swift.String, autoExecute: Swift.Bool?, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent?) async throws -> DynamicSdkBusinessAccount.BusinessAccountResult
+  @_Concurrency.MainActor func requestBusinessAccountOwnershipRepair(businessAccountId: Swift.String, newOwnerUserId: Swift.String) async throws -> DynamicSdkBusinessAccount.BusinessAccountOwnershipRepairProposal
   @_Concurrency.MainActor func addWalletToBusinessAccount(walletId: Swift.String, businessAccountId: Swift.String?, autoExecute: Swift.Bool?, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent?) async throws -> DynamicSdkBusinessAccount.BusinessAccountResult
   @_Concurrency.MainActor func removeBusinessAccountWallet(businessAccountId: Swift.String, walletId: Swift.String, autoExecute: Swift.Bool?, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent?) async throws -> DynamicSdkBusinessAccount.BusinessAccountResult
   @_Concurrency.MainActor func removeBusinessAccountSigner(businessAccountId: Swift.String, walletId: Swift.String, signerId: Swift.String, autoExecute: Swift.Bool?, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent?) async throws -> DynamicSdkBusinessAccount.BusinessAccountSignerResult
@@ -60,6 +61,7 @@ extension DynamicSdkCore.DynamicClient {
   @_Concurrency.MainActor final public func updateBusinessAccountMemberRole(businessAccountId: Swift.String, userId: Swift.String, role: Swift.String, autoExecute: Swift.Bool? = nil, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent? = nil) async throws -> DynamicSdkBusinessAccount.BusinessAccountMemberResult
   @_Concurrency.MainActor final public func removeBusinessAccountMember(businessAccountId: Swift.String, userId: Swift.String, autoExecute: Swift.Bool? = nil, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent? = nil) async throws -> DynamicSdkBusinessAccount.BusinessAccountMemberResult
   @_Concurrency.MainActor final public func transferBusinessAccountOwnership(businessAccountId: Swift.String, newOwnerUserId: Swift.String, autoExecute: Swift.Bool? = nil, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent? = nil) async throws -> DynamicSdkBusinessAccount.BusinessAccountResult
+  @_Concurrency.MainActor final public func requestBusinessAccountOwnershipRepair(businessAccountId: Swift.String, newOwnerUserId: Swift.String) async throws -> DynamicSdkBusinessAccount.BusinessAccountOwnershipRepairProposal
   @_Concurrency.MainActor final public func addWalletToBusinessAccount(walletId: Swift.String, businessAccountId: Swift.String? = nil, autoExecute: Swift.Bool? = nil, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent? = nil) async throws -> DynamicSdkBusinessAccount.BusinessAccountResult
   @_Concurrency.MainActor final public func removeBusinessAccountWallet(businessAccountId: Swift.String, walletId: Swift.String, autoExecute: Swift.Bool? = nil, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent? = nil) async throws -> DynamicSdkBusinessAccount.BusinessAccountResult
   @_Concurrency.MainActor final public func removeBusinessAccountSigner(businessAccountId: Swift.String, walletId: Swift.String, signerId: Swift.String, autoExecute: Swift.Bool? = nil, signedIntent: DynamicSdkWaas.SignedBusinessAccountIntent? = nil) async throws -> DynamicSdkBusinessAccount.BusinessAccountSignerResult
@@ -260,6 +262,43 @@ public struct BusinessAccountGovernanceRequirement : Swift.Codable, Swift.Sendab
 public struct BusinessAccountGovernanceResponse : Swift.Codable, Swift.Sendable {
   public let governance: [Swift.String : [DynamicSdkBusinessAccount.BusinessAccountGovernanceRequirement]]
   public init(governance: [Swift.String : [DynamicSdkBusinessAccount.BusinessAccountGovernanceRequirement]])
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct BusinessAccountOwnershipRepairPrepareResponse : Swift.Codable, Swift.Sendable {
+  public let intent: [Swift.String : DynamicSdkCore.DynamicJsonValue]
+  public init(intent: [Swift.String : DynamicSdkCore.DynamicJsonValue])
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct BusinessAccountOwnershipRepairIntentPayload : Swift.Codable, Swift.Sendable {
+  public let newOwnerUserId: Swift.String
+  public init(newOwnerUserId: Swift.String)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct BusinessAccountOwnershipRepairIntent : Swift.Codable, Swift.Sendable {
+  public let actionType: Swift.String
+  public let businessAccountId: Swift.String
+  public let completeBy: Swift.String
+  public let createdAt: Swift.String
+  public let environmentId: Swift.String
+  public let expectedStateHash: Swift.String
+  public let flow: Swift.String
+  public let initiatorUserId: Swift.String
+  public let intentId: Swift.String
+  public let organizationId: Swift.String
+  public let payload: DynamicSdkBusinessAccount.BusinessAccountOwnershipRepairIntentPayload
+  public let version: Swift.Int64
+  public init(actionType: Swift.String, businessAccountId: Swift.String, completeBy: Swift.String, createdAt: Swift.String, environmentId: Swift.String, expectedStateHash: Swift.String, flow: Swift.String, initiatorUserId: Swift.String, intentId: Swift.String, organizationId: Swift.String, payload: DynamicSdkBusinessAccount.BusinessAccountOwnershipRepairIntentPayload, version: Swift.Int64)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct BusinessAccountOwnershipRepairProposal : Swift.Codable, Swift.Sendable {
+  public let id: Swift.String
+  public let completeBy: Swift.String
+  public let status: Swift.String
+  public init(id: Swift.String, completeBy: Swift.String, status: Swift.String)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }

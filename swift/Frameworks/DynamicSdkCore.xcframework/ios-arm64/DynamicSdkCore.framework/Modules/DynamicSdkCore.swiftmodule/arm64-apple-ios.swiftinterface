@@ -749,6 +749,10 @@ public struct InvalidDeviceRegistrationRedirectError : DynamicSdkCore.DynamicNam
     get
     set
   }
+  @_Concurrency.MainActor final public var walletOwnership: DynamicSdkCore.WalletOwnershipClient {
+    get
+    set
+  }
   @_Concurrency.MainActor public init(config: DynamicSdkCore.DynamicConfig, httpService: any DynamicSdkCore.HttpService, secureStorage: any DynamicSdkCore.SecureStorage, logger: any DynamicSdkCore.Logger, deviceSigner: any DynamicSdkCore.DeviceSigner, sessionSigner: any DynamicSdkCore.SessionSigner, oAuthBrowser: any DynamicSdkCore.OAuthBrowser, passkeyProvider: any DynamicSdkCore.PasskeyProvider)
   @_Concurrency.MainActor final public func initialize() async throws
   @discardableResult
@@ -986,6 +990,27 @@ public protocol SolanaTransactionSponsor : Swift.Sendable {
 @_Concurrency.MainActor public protocol Evm7702AuthorizationVerifier : Swift.Sendable {
   @_Concurrency.MainActor func recoverEvm7702Authorization(contractAddress: Swift.String, chainId: Swift.Int64, nonce: Swift.Int64, signature: Swift.String) async throws -> DynamicSdkCore.Evm7702RecoveredAuthorization?
 }
+@_Concurrency.MainActor public protocol ActiveNetworkReader : Swift.Sendable {
+  @_Concurrency.MainActor func getActiveNetworkId(chain: Swift.String, accountAddress: Swift.String) async throws -> Swift.String
+}
+@_Concurrency.MainActor public protocol EvmActiveNetworkReader : Swift.Sendable {
+  @_Concurrency.MainActor func getActiveNetworkId() throws -> Swift.String
+}
+@_Concurrency.MainActor public protocol SolanaActiveNetworkReader : Swift.Sendable {
+  @_Concurrency.MainActor func getActiveNetworkId() throws -> Swift.String
+}
+@_Concurrency.MainActor public protocol StellarActiveNetworkReader : Swift.Sendable {
+  @_Concurrency.MainActor func getActiveNetworkId() throws -> Swift.String
+}
+@_Concurrency.MainActor public protocol SuiActiveNetworkReader : Swift.Sendable {
+  @_Concurrency.MainActor func getActiveNetworkId() throws -> Swift.String
+}
+@_Concurrency.MainActor public protocol BtcActiveNetworkReader : Swift.Sendable {
+  @_Concurrency.MainActor func getActiveNetworkId() throws -> Swift.String
+}
+@_Concurrency.MainActor public protocol TonActiveNetworkReader : Swift.Sendable {
+  @_Concurrency.MainActor func getActiveNetworkId() throws -> Swift.String
+}
 @_Concurrency.MainActor public protocol EvmSigningProposalLifetimeReader : Swift.Sendable {
   @_Concurrency.MainActor func readSigningProposalLifetime(approvedChainId: Swift.String, accountAddress: Swift.String) async throws -> Swift.String?
 }
@@ -997,6 +1022,63 @@ public protocol SolanaTransactionSponsor : Swift.Sendable {
 }
 @_Concurrency.MainActor public protocol ExportPrivateKeyCapability : Swift.Sendable {
   @_Concurrency.MainActor func exportPrivateKey(chain: Swift.String, accountAddress: Swift.String, onStateChange: ((DynamicSdkCore.ExportPrivateKeyState) -> Swift.Void)?) async throws
+}
+@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class WalletOwnershipClient {
+  @_Concurrency.MainActor final public func startWalletOwnershipVerification(chain: Swift.String, address: Swift.String, networkId: Swift.String, walletName: Swift.String? = nil, externalId: Swift.String? = nil, statement: Swift.String? = nil, resources: [Swift.String]? = nil, metadata: [Swift.String : Swift.String]? = nil) async throws -> DynamicSdkCore.StartWalletOwnershipVerificationResult
+  @_Concurrency.MainActor final public func completeWalletOwnershipVerification(verificationId: Swift.String, signature: Swift.String) async throws -> DynamicSdkCore.WalletOwnershipVerificationResult
+  @_Concurrency.MainActor final public func verifyWalletOwnership(wallet: DynamicSdkCore.Wallet, externalId: Swift.String? = nil, statement: Swift.String? = nil, resources: [Swift.String]? = nil, metadata: [Swift.String : Swift.String]? = nil) async throws -> DynamicSdkCore.WalletOwnershipVerificationResult
+  @objc deinit
+}
+public struct StartWalletOwnershipVerificationResult : Swift.Codable, Swift.Sendable {
+  public let verificationId: Swift.String
+  public let message: Swift.String
+  public let expiresAt: Swift.String
+  public init(verificationId: Swift.String, message: Swift.String, expiresAt: Swift.String)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct WalletOwnershipProof : Swift.Codable, Swift.Sendable {
+  public let type: Swift.String
+  public let signature: Swift.String
+  public init(type: Swift.String, signature: Swift.String)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct WalletOwnershipVerificationRecord : Swift.Codable, Swift.Sendable {
+  public let environmentId: Swift.String
+  public let verificationId: Swift.String
+  public let purpose: Swift.String
+  public let source: Swift.String
+  public let method: Swift.String
+  public let status: Swift.String
+  public let address: Swift.String
+  public let chainId: Swift.String
+  public let message: Swift.String
+  public let nonce: Swift.String
+  public let domain: Swift.String
+  public let uri: Swift.String
+  public let issuedAt: Swift.String
+  public let expiresAt: Swift.String
+  public let proofType: Swift.String?
+  public let proofValue: Swift.String?
+  public let receipt: Swift.String?
+  public let externalId: Swift.String?
+  public let externalIdTrusted: Swift.Bool
+  public let walletName: Swift.String?
+  public let attempts: Swift.Int
+  public let failureReason: Swift.String?
+  public let createdAt: Swift.String
+  public let settledAt: Swift.String?
+  public init(environmentId: Swift.String, verificationId: Swift.String, purpose: Swift.String, source: Swift.String, method: Swift.String, status: Swift.String, address: Swift.String, chainId: Swift.String, message: Swift.String, nonce: Swift.String, domain: Swift.String, uri: Swift.String, issuedAt: Swift.String, expiresAt: Swift.String, proofType: Swift.String? = nil, proofValue: Swift.String? = nil, receipt: Swift.String? = nil, externalId: Swift.String? = nil, externalIdTrusted: Swift.Bool, walletName: Swift.String? = nil, attempts: Swift.Int, failureReason: Swift.String? = nil, createdAt: Swift.String, settledAt: Swift.String? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct WalletOwnershipVerificationResult : Swift.Codable, Swift.Sendable {
+  public let verification: DynamicSdkCore.WalletOwnershipVerificationRecord
+  public let receipt: Swift.String
+  public init(verification: DynamicSdkCore.WalletOwnershipVerificationRecord, receipt: Swift.String)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
 }
 @_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class WalletsClient {
   @_Concurrency.MainActor final public func getWalletSigner(chain: Swift.String, address: Swift.String) throws -> any DynamicSdkCore.WalletSigner
@@ -1033,6 +1115,7 @@ public protocol SolanaTransactionSponsor : Swift.Sendable {
   @_Concurrency.MainActor final public func getNetworksData() throws -> [DynamicSdkCore.NetworkData]
   @_Concurrency.MainActor final public func getBtcNetworks() throws -> [DynamicSdkCore.NetworkData]
   @_Concurrency.MainActor final public func getSuiNetworks() throws -> [DynamicSdkCore.NetworkData]
+  @_Concurrency.MainActor final public func getActiveNetworkId(wallet: DynamicSdkCore.Wallet) async throws -> Swift.String
   @_Concurrency.MainActor final public var isSolanaGasSponsorshipEnabled: Swift.Bool {
     get
   }
@@ -1569,6 +1652,7 @@ public enum LegacyStorageMigrator {
 }
 extension DynamicSdkCore.AuthClient : Swift.Sendable {}
 extension DynamicSdkCore.DynamicClient : Swift.Sendable {}
+extension DynamicSdkCore.WalletOwnershipClient : Swift.Sendable {}
 extension DynamicSdkCore.WalletsClient : Swift.Sendable {}
 extension DynamicSdkCore.SolanaSponsorshipMode : Swift.Equatable {}
 extension DynamicSdkCore.SolanaSponsorshipMode : Swift.Hashable {}

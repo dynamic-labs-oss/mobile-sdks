@@ -153,6 +153,9 @@ struct WalletDetailsView: View {
         Button("Sign Message") { store.screen = .sign(wallet: wallet) }
             .buttonStyle(AppOutlinedButtonStyle())
             .frame(maxWidth: .infinity)
+        Button("Verify Ownership") { store.screen = .verifyOwnership(wallet: wallet) }
+            .buttonStyle(AppOutlinedButtonStyle())
+            .frame(maxWidth: .infinity)
         if wallet.chain == "EVM" {
             Button("Sign Typed Data") { store.screen = .signTypedData(wallet: wallet) }
                 .buttonStyle(AppOutlinedButtonStyle())

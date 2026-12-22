@@ -83,6 +83,99 @@ struct SignView: View {
     }
 }
 
+/// Verify wallet ownership — one call, or step by step to see the message
+/// before the wallet signs it (mirrors the React demo's ownership panel).
+struct VerifyOwnershipView: View {
+    @EnvironmentObject var store: Store
+    let wallet: Wallet
+    @State private var externalId = ""
+    @State private var statement = ""
+    @State private var started: StartWalletOwnershipVerificationResult?
+    @State private var result: WalletOwnershipVerificationResult?
+    @State private var busy = false
+    @State private var unsupportedReason: String?
+
+    // Empty inputs are sent as absent, not as empty strings.
+    private func optional(_ text: String) -> String? { text.isEmpty ? nil : text }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack {
+                    Button("← Back") { store.screen = .walletDetails(wallet: wallet) }.buttonStyle(AppTextButtonStyle())
+                    Text("Verify Ownership").appSectionHeading()
+                }
+                if let unsupportedReason {
+                    Text("Ownership can't be verified for this wallet: \(unsupportedReason)").appBodySmall(color: AppColors.txtError)
+                }
+                // Read-only while a challenge is pending: completion signs the challenge as started, so an edit would not apply.
+                TextField("External ID (optional)", text: $externalId).textFieldStyle(.roundedBorder).disabled(started != nil)
+                TextField("Statement (optional)", text: $statement).textFieldStyle(.roundedBorder).disabled(started != nil)
+                Button(busy ? "Working…" : "Verify") {
+                    busy = true
+                    result = nil
+                    Task {
+                        result = await store.verifyOwnership(wallet: wallet, externalId: optional(externalId), statement: optional(statement))
+                        busy = false
+                    }
+                }
+                .buttonStyle(AppPrimaryButtonStyle())
+                .disabled(busy || unsupportedReason != nil)
+                Button("Start step by step") {
+                    busy = true
+                    started = nil
+                    result = nil
+                    Task {
+                        started = await store.startOwnership(wallet: wallet, externalId: optional(externalId), statement: optional(statement))
+                        busy = false
+                    }
+                }
+                .buttonStyle(AppOutlinedButtonStyle())
+                .disabled(busy || unsupportedReason != nil || started != nil)
+                if let started {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Message to sign").appListItemTitle()
+                        Text(started.message).appBodySmall().textSelection(.enabled)
+                        Text("Expires \(started.expiresAt)").appBodySmall()
+                        Button("Sign and complete") {
+                            busy = true
+                            Task {
+                                result = await store.completeOwnership(wallet: wallet, started: started)
+                                busy = false
+                            }
+                        }
+                        .buttonStyle(AppOutlinedButtonStyle())
+                        .disabled(busy)
+                        Button("Discard and edit") { self.started = nil }
+                            .buttonStyle(AppTextButtonStyle())
+                            .disabled(busy)
+                    }
+                    .padding(12)
+                    .background(AppColors.bgWhite)
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(AppColors.bgBase4, lineWidth: 1))
+                    .cornerRadius(10)
+                }
+                if let result {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Verification").appListItemTitle()
+                        Text("Status: \(result.verification.status)").appBodySmall()
+                        Text("Address: \(result.verification.address)").appBodySmall()
+                        Text("Chain ID: \(result.verification.chainId)").appBodySmall()
+                        Text("Receipt").appListItemTitle()
+                        Text(result.receipt).appBodySmall().textSelection(.enabled)
+                    }
+                    .padding(12)
+                    .background(AppColors.bgWhite)
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(AppColors.bgBase4, lineWidth: 1))
+                    .cornerRadius(10)
+                }
+            }
+            .padding(24)
+        }
+        .task { unsupportedReason = await store.ownershipUnsupportedReason(wallet: wallet) }
+    }
+}
+
 /// Sign Typed Data (EVM only) — same skeleton as Sign Message, but the
 /// message field holds a caller-serialized EIP-712 JSON object and the call
 /// goes through waas.signTypedData rather than Wallet.signMessage.

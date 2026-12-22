@@ -14,6 +14,7 @@ struct ContentView: View {
             case .home: HomeView()
             case let .walletDetails(wallet): WalletDetailsView(wallet: wallet)
             case let .sign(wallet): SignView(wallet: wallet)
+            case let .verifyOwnership(wallet): VerifyOwnershipView(wallet: wallet)
             case let .signTypedData(wallet): SignTypedDataView(wallet: wallet)
             case let .signTransaction(wallet): SignTransactionView(wallet: wallet)
             case let .send(wallet): SendView(wallet: wallet)
@@ -51,7 +52,10 @@ struct ContentView: View {
         // of WindowGroup's view for color-scheme-inheritance purposes on
         // iOS 15 — .preferredColorScheme(.light) is repeated here so the
         // forced-light rule can't regress on this one screen.
-        .sheet(item: $store.stepUpRequest) { request in
+        // Swiping the sheet away resolves the pending request as cancelled, so
+        // the awaiting action doesn't stay suspended. A no-op after Cancel or a
+        // successful verify, which already resolved it.
+        .sheet(item: $store.stepUpRequest, onDismiss: { store.completeStepUp(false) }) { request in
             StepUpView(request: request)
                 .preferredColorScheme(.light)
         }

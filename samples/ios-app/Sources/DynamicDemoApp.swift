@@ -57,6 +57,7 @@ enum Screen {
     case home
     case walletDetails(wallet: Wallet)
     case sign(wallet: Wallet)
+    case verifyOwnership(wallet: Wallet)
     case signTypedData(wallet: Wallet)
     case signTransaction(wallet: Wallet)
     case send(wallet: Wallet)
@@ -997,6 +998,62 @@ final class Store: ObservableObject {
             toast = message(error)
             return nil
         }
+    }
+
+    /// Wallet ownership verification (client.walletOwnership). Errors show the
+    /// backend code (invalid_signature, verification_expired, ...) with the reason.
+    func verifyOwnership(wallet: Wallet, externalId: String?, statement: String?) async -> WalletOwnershipVerificationResult? {
+        do {
+            // Embedded wallets need the wallet:sign step-up before they sign; external wallets sign in their own app.
+            if wallet.isEmbedded {
+                guard await ensureStepUp(scope: "wallet:sign") else { return nil }
+            }
+            return try await client.walletOwnership.verifyWalletOwnership(wallet: wallet, externalId: externalId, statement: statement)
+        } catch {
+            toast = ownershipMessage(error)
+            return nil
+        }
+    }
+
+    /// Why ownership can't be verified for this wallet, or nil when it can. Both
+    /// verification modes need the wallet's network, and some connections (a
+    /// Phantom deep link, for one) can't report one.
+    func ownershipUnsupportedReason(wallet: Wallet) async -> String? {
+        do {
+            _ = try await client.wallets.getActiveNetworkId(wallet: wallet)
+            return nil
+        } catch {
+            return message(error)
+        }
+    }
+
+    func startOwnership(wallet: Wallet, externalId: String?, statement: String?) async -> StartWalletOwnershipVerificationResult? {
+        do {
+            // Step by step has no wallet to read the network from, so ask for it: the same lookup verifyWalletOwnership uses.
+            let networkId = try await client.wallets.getActiveNetworkId(wallet: wallet)
+            return try await client.walletOwnership.startWalletOwnershipVerification(chain: wallet.chain, address: wallet.address, networkId: networkId, externalId: externalId, statement: statement)
+        } catch {
+            toast = ownershipMessage(error)
+            return nil
+        }
+    }
+
+    func completeOwnership(wallet: Wallet, started: StartWalletOwnershipVerificationResult) async -> WalletOwnershipVerificationResult? {
+        do {
+            if wallet.isEmbedded {
+                guard await ensureStepUp(scope: "wallet:sign") else { return nil }
+            }
+            let signature = try await wallet.signMessage(message: started.message)
+            return try await client.walletOwnership.completeWalletOwnershipVerification(verificationId: started.verificationId, signature: signature)
+        } catch {
+            toast = ownershipMessage(error)
+            return nil
+        }
+    }
+
+    private func ownershipMessage(_ error: Error) -> String {
+        if case let DynamicError.api(_, code, reason, _) = error { return "\(code): \(readable(reason))" }
+        return message(error)
     }
 
     /// Sign Typed Data (EVM only) — waas.signTypedData isn't a Wallet

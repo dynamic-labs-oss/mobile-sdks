@@ -44,6 +44,7 @@ fun WalletDetailsView(
     onBack: () -> Unit,
     onSign: () -> Unit,
     onSignTypedData: () -> Unit,
+    onVerifyOwnership: () -> Unit,
     onSend: () -> Unit,
     onEarn: () -> Unit,
     onExportKey: () -> Unit,
@@ -198,6 +199,7 @@ fun WalletDetailsView(
         ) { Text("Copy Address") }
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = onSign, modifier = Modifier.fillMaxWidth()) { Text("Sign Message") }
+        OutlinedButton(onClick = onVerifyOwnership, modifier = Modifier.fillMaxWidth()) { Text("Verify Ownership") }
         // EVM-only, per CAPABILITIES.md's Sign Typed Data entry.
         if (wallet.chain == "EVM") {
             Spacer(Modifier.height(8.dp))
